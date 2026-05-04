@@ -1,0 +1,156 @@
+import { useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { useGetProductsQuery, type SortKey } from '@/store/api/catalogApi';
+import { useCatalogParams } from '@/hooks/useCatalogParams';
+import { useDerivedCategories } from '@/hooks/useDerivedCategories';
+import { Breadcrumb } from '@/components/layout/Breadcrumb';
+import { CatalogGridSkeleton } from '@/components/catalog/CatalogGridSkeleton';
+import { CategorySidebar } from '@/components/catalog/CategorySidebar';
+import { Pagination } from '@/components/catalog/Pagination';
+import { ProductGroupCard } from '@/components/catalog/ProductGroupCard';
+import { ErrorBlock } from '@/components/ui/ErrorBlock';
+import { Icon } from '@/components/ui/Icon';
+import { Select } from '@/components/ui/Select';
+import { cn } from '@/utils/classNames';
+import type { NormalizedListingEntry } from '@/api/types';
+
+const PAGE_SIZE = 9;
+
+function sortEntries(list: NormalizedListingEntry[], sort: SortKey): NormalizedListingEntry[] {
+  const arr = [...list];
+  switch (sort) {
+    case 'name':
+      arr.sort((a, b) => a.groupName.localeCompare(b.groupName));
+      break;
+    case 'price-asc':
+      arr.sort((a, b) => a.priceRange.min - b.priceRange.min);
+      break;
+    case 'price-desc':
+      arr.sort((a, b) => b.priceRange.max - a.priceRange.max);
+      break;
+    case 'newest':
+      // TODO(api): use createdAt once the API exposes it. Until then, keep API order
+      // (which currently amounts to alphabetical at the server). Stable.
+      break;
+  }
+  return arr;
+}
+
+export default function CatalogPage() {
+  const { categorySlug } = useParams<{ categorySlug?: string }>();
+  const {
+    params: { sort, page },
+    setSort,
+    setPage,
+  } = useCatalogParams();
+
+  const { data, isLoading, isFetching, error, refetch } = useGetProductsQuery({ perPage: 200 });
+
+  const categories = useDerivedCategories(data?.data);
+  const totalCount = data?.data.length ?? 0;
+  const activeCategory = categories.find((c) => c.slug === categorySlug);
+
+  const filteredSorted = useMemo(() => {
+    if (!data) return [];
+    const filtered = categorySlug
+      ? data.data.filter((g) => g.categorySlug === categorySlug)
+      : data.data;
+    return sortEntries(filtered, sort);
+  }, [data, categorySlug, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredSorted.length / PAGE_SIZE));
+  const clampedPage = Math.min(page, totalPages);
+  const pageItems = filteredSorted.slice((clampedPage - 1) * PAGE_SIZE, clampedPage * PAGE_SIZE);
+
+  // If the URL says page=N but a sort/filter change shrank the list, reset to a valid page.
+  useEffect(() => {
+    if (clampedPage !== page) setPage(clampedPage);
+  }, [clampedPage, page, setPage]);
+
+  const breadcrumbItems = [
+    { label: 'Home', to: '/' },
+    { label: 'Catalog', to: '/catalog' },
+    ...(activeCategory ? [{ label: activeCategory.name }] : []),
+  ];
+
+  return (
+    <div className="max-w-[1280px] mx-auto px-6 py-10">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
+        <div>
+          <h1 className="font-display text-5xl mb-2">
+            {activeCategory ? activeCategory.name : 'All products'}
+          </h1>
+          <div className="text-sm text-ink-500">
+            {filteredSorted.length} {filteredSorted.length === 1 ? 'product' : 'products'}
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-ink-500 whitespace-nowrap">Sort by</span>
+          <div className="w-44">
+            <Select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SortKey)}
+              aria-label="Sort"
+            >
+              <option value="name">Name (A–Z)</option>
+              <option value="price-asc">Price (low to high)</option>
+              <option value="price-desc">Price (high to low)</option>
+              <option value="newest">Newest first</option>
+            </Select>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-12 gap-8">
+        <aside className="col-span-12 md:col-span-3">
+          <div className="sticky top-20">
+            <CategorySidebar
+              categories={categories}
+              totalCount={totalCount}
+              activeSlug={categorySlug}
+            />
+          </div>
+        </aside>
+        <div className="col-span-12 md:col-span-9">
+          {error ? (
+            <ErrorBlock
+              title="We couldn’t load the catalog"
+              message="Check your connection or try again."
+              onRetry={() => void refetch()}
+            />
+          ) : isLoading ? (
+            <CatalogGridSkeleton count={PAGE_SIZE} />
+          ) : pageItems.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
+              <Icon name="package" size={32} className="mx-auto text-ink-400 mb-3" />
+              <div className="font-display text-2xl mb-1">Nothing here yet</div>
+              <div className="text-sm text-ink-500">
+                Try clearing the filter or pick a different category.
+              </div>
+            </div>
+          ) : (
+            <>
+              <div
+                className={cn(
+                  'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 transition-opacity',
+                  isFetching && !isLoading && 'opacity-60',
+                )}
+              >
+                {pageItems.map((g) => (
+                  <ProductGroupCard key={g.groupId} group={g} />
+                ))}
+              </div>
+              <Pagination
+                page={clampedPage}
+                totalPages={totalPages}
+                onChange={setPage}
+              />
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

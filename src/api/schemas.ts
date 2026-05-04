@@ -1,0 +1,90 @@
+import { z } from 'zod';
+
+// Raw JSONB criteria value as the server returns it (shape varies per valueType).
+export const rawCriteriaValueSchema = z.record(z.string(), z.unknown());
+
+export const valueTypeSchema = z.enum(['string', 'number', 'color', 'boolean']);
+
+export const listingCriterionConfigSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  valueType: valueTypeSchema,
+  valueConfig: z.unknown(),
+});
+
+// Lazy nullable-children category tree (kept for forward-compat — currently unused on storefront).
+export interface CategoryNodeShape {
+  id: string;
+  parentId: string | null;
+  name: string;
+  slug: string;
+  sortOrder: number;
+  productCount?: number;
+  children: CategoryNodeShape[];
+}
+
+export const categoryNodeSchema: z.ZodType<CategoryNodeShape> = z.lazy(() =>
+  z.object({
+    id: z.string(),
+    parentId: z.string().nullable(),
+    name: z.string(),
+    slug: z.string(),
+    sortOrder: z.number(),
+    productCount: z.number().optional(),
+    children: z.array(categoryNodeSchema),
+  }),
+);
+
+export const paginationSchema = z.object({
+  page: z.number(),
+  perPage: z.number(),
+  total: z.number(),
+  totalPages: z.number(),
+});
+
+// Listing entry. The server does NOT currently return criteriaConfig or createdAt
+// per entry — both are client-derived (criteriaConfig via heuristic, createdAt unavailable).
+export const listingEntrySchema = z.object({
+  groupId: z.string(),
+  groupName: z.string(),
+  groupSlug: z.string(),
+  categoryId: z.string(),
+  categoryName: z.string(),
+  categorySlug: z.string(),
+  variantCount: z.number(),
+  priceRange: z.object({
+    min: z.number().nullable(),
+    max: z.number().nullable(),
+  }),
+  availableCriteria: z.record(z.string(), z.array(rawCriteriaValueSchema)),
+});
+
+export const productListResponseSchema = z.object({
+  data: z.array(listingEntrySchema),
+  pagination: paginationSchema,
+});
+
+// Detail variant. Tolerate price as number OR string decimal — we normalize to number.
+export const variantSchema = z.object({
+  id: z.string(),
+  sku: z.string(),
+  name: z.string(),
+  price: z.union([z.number(), z.string()]),
+  stockQty: z.number(),
+  isActive: z.boolean(),
+  criteria: z.record(z.string(), rawCriteriaValueSchema),
+});
+
+export const productGroupDetailResponseSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  slug: z.string(),
+  description: z.string().nullable(),
+  category: z.object({
+    id: z.string(),
+    name: z.string(),
+    slug: z.string(),
+  }),
+  criteriaConfig: z.array(listingCriterionConfigSchema),
+  variants: z.array(variantSchema),
+});
