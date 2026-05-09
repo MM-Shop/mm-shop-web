@@ -3,7 +3,7 @@ import { normalizeListResponse, normalizeProductDetail } from '@/api/normalize';
 import type { NormalizedListResponse, NormalizedProductDetail } from '@/api/types';
 import { apiSlice } from './apiSlice';
 
-export type SortKey = 'name' | 'price-asc' | 'price-desc' | 'newest';
+export type SortKey = 'name' | 'newest';
 
 export interface GetProductsArgs {
   category?: string;

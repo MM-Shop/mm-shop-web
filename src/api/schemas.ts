@@ -52,11 +52,15 @@ export const listingEntrySchema = z.object({
   categoryName: z.string(),
   categorySlug: z.string(),
   variantCount: z.number(),
-  priceRange: z.object({
-    min: z.number().nullable(),
-    max: z.number().nullable(),
-  }),
-  availableCriteria: z.record(z.string(), z.array(rawCriteriaValueSchema)),
+  // Tolerate null per-criterion lists (e.g. groups with criteria assigned but no
+  // variants yet) — coerce to [] so downstream code can treat as a real array.
+  availableCriteria: z.record(
+    z.string(),
+    z
+      .array(rawCriteriaValueSchema)
+      .nullable()
+      .transform((v) => v ?? []),
+  ),
 });
 
 export const productListResponseSchema = z.object({
@@ -64,12 +68,10 @@ export const productListResponseSchema = z.object({
   pagination: paginationSchema,
 });
 
-// Detail variant. Tolerate price as number OR string decimal — we normalize to number.
 export const variantSchema = z.object({
   id: z.string(),
   sku: z.string(),
   name: z.string(),
-  price: z.union([z.number(), z.string()]),
   stockQty: z.number(),
   isActive: z.boolean(),
   criteria: z.record(z.string(), rawCriteriaValueSchema),

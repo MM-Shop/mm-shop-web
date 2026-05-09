@@ -22,12 +22,6 @@ function sortEntries(list: NormalizedListingEntry[], sort: SortKey): NormalizedL
     case 'name':
       arr.sort((a, b) => a.groupName.localeCompare(b.groupName));
       break;
-    case 'price-asc':
-      arr.sort((a, b) => a.priceRange.min - b.priceRange.min);
-      break;
-    case 'price-desc':
-      arr.sort((a, b) => b.priceRange.max - a.priceRange.max);
-      break;
     case 'newest':
       // TODO(api): use createdAt once the API exposes it. Until then, keep API order
       // (which currently amounts to alphabetical at the server). Stable.
@@ -79,7 +73,7 @@ export default function CatalogPage() {
 
       <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
         <div>
-          <h1 className="font-display text-5xl mb-2">
+          <h1 className="font-display text-4xl mb-2">
             {activeCategory ? activeCategory.name : 'All products'}
           </h1>
           <div className="text-sm text-ink-500">
@@ -95,8 +89,6 @@ export default function CatalogPage() {
               aria-label="Sort"
             >
               <option value="name">Name (A–Z)</option>
-              <option value="price-asc">Price (low to high)</option>
-              <option value="price-desc">Price (high to low)</option>
               <option value="newest">Newest first</option>
             </Select>
           </div>

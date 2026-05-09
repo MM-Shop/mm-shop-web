@@ -43,7 +43,6 @@ export interface NormalizedListingEntry {
   categoryName: string;
   categorySlug: string;
   variantCount: number;
-  priceRange: { min: number; max: number };
   availableCriteria: Record<string, CriteriaValue[]>;
   /** Synthesized client-side from the slug→valueType heuristic since the listing doesn't carry it. */
   criteriaConfig: CriterionConfig[];
@@ -59,7 +58,6 @@ export interface NormalizedVariant {
   id: string;
   sku: string;
   name: string;
-  price: number;
   stockQty: number;
   isActive: boolean;
   criteria: Record<string, CriteriaValue>;

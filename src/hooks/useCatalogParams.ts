@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import type { SortKey } from '@/store/api/catalogApi';
 
-const SORT_KEYS: readonly SortKey[] = ['name', 'price-asc', 'price-desc', 'newest'];
+const SORT_KEYS: readonly SortKey[] = ['name', 'newest'];
 
 function isSortKey(s: string | null): s is SortKey {
   return !!s && (SORT_KEYS as readonly string[]).includes(s);

@@ -8,7 +8,6 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorBlock } from '@/components/ui/ErrorBlock';
 import { ProductGroupCard } from '@/components/catalog/ProductGroupCard';
 import { hashGlyph } from '@/utils/productImage';
-import { formatPriceRange } from '@/utils/format';
 
 export default function HomePage() {
   const { data, isLoading, error, refetch } = useGetProductsQuery({ perPage: 200 });
@@ -27,7 +26,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-3 h-7 rounded-full border border-cream-300 text-xs text-ink-600 mb-6 bg-cream-50/60">
               <Icon name="leaf" size={12} /> New collection — Daylight Pacifiers
             </div>
-            <h1 className="font-display text-5xl md:text-7xl leading-[1.02] tracking-tight text-balance mb-6">
+            <h1 className="font-display text-4xl md:text-6xl leading-[1.02] tracking-tight text-balance mb-6">
               Quiet objects, made for the long stretch.
             </h1>
             <p className="text-lg text-ink-600 max-w-xl text-pretty mb-8">
@@ -71,7 +70,6 @@ export default function HomePage() {
                       {featured.groupName}
                     </div>
                     <div className="text-xs text-ink-500">
-                      From {formatPriceRange(featured.priceRange).split(' – ')[0]} ·{' '}
                       {featured.variantCount}{' '}
                       {featured.variantCount === 1 ? 'variant' : 'variants'}
                     </div>

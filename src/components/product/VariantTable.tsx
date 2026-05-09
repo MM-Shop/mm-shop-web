@@ -1,5 +1,4 @@
 import type { CriterionConfig, NormalizedVariant } from '@/api/types';
-import { formatPrice } from '@/utils/format';
 import { cn } from '@/utils/classNames';
 import { CriteriaValueDisplay } from './CriteriaValueDisplay';
 import { StockBadge } from './StockBadge';
@@ -21,7 +20,6 @@ export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
                 {c.name}
               </th>
             ))}
-            <th className="text-left px-5 py-3 font-medium">Price</th>
             <th className="text-left px-5 py-3 font-medium">Stock</th>
           </tr>
         </thead>
@@ -38,7 +36,6 @@ export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
                   />
                 </td>
               ))}
-              <td className="px-5 py-3 text-ink-900">{formatPrice(v.price)}</td>
               <td className="px-5 py-3">
                 <StockBadge qty={v.stockQty} />
               </td>

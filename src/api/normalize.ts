@@ -96,10 +96,6 @@ export function normalizeListingEntry(raw: RawListingEntry): NormalizedListingEn
     categoryName: raw.categoryName,
     categorySlug: raw.categorySlug,
     variantCount: raw.variantCount,
-    priceRange: {
-      min: raw.priceRange.min ?? 0,
-      max: raw.priceRange.max ?? 0,
-    },
     availableCriteria,
     criteriaConfig: synthesizedConfig,
     image: hashGlyph(raw.groupSlug, raw.categorySlug),
@@ -107,10 +103,9 @@ export function normalizeListingEntry(raw: RawListingEntry): NormalizedListingEn
 }
 
 export function normalizeListResponse(raw: RawListResponse): NormalizedListResponse {
-  return {
-    data: raw.data.map(normalizeListingEntry),
-    pagination: raw.pagination,
-  };
+  // Hide groups that have no variants — there is nothing to buy or display.
+  const data = raw.data.map(normalizeListingEntry).filter((g) => g.variantCount > 0);
+  return { data, pagination: raw.pagination };
 }
 
 export function normalizeProductDetail(raw: RawProductDetail): NormalizedProductDetail {
@@ -128,7 +123,6 @@ export function normalizeProductDetail(raw: RawProductDetail): NormalizedProduct
       id: v.id,
       sku: v.sku,
       name: v.name,
-      price: typeof v.price === 'string' ? parseFloat(v.price) : v.price,
       stockQty: v.stockQty,
       isActive: v.isActive,
       criteria,

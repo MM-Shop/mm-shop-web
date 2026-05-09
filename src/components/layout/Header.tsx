@@ -41,15 +41,9 @@ export function Header() {
     <header className="sticky top-0 z-30 bg-cream-50/85 backdrop-blur border-b border-cream-200">
       <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2 group" aria-label="MM Shop home">
-            <div
-              className="h-8 w-8 rounded-full grid place-items-center"
-              style={{ background: 'var(--accent)' }}
-              aria-hidden="true"
-            >
-              <span className="font-display text-cream-50 text-lg leading-none">m</span>
-            </div>
-            <span className="font-display text-xl tracking-tight whitespace-nowrap">MM Shop</span>
+          <Link to="/" className="flex items-center gap-2 group" aria-label="NUK - Armenia home">
+            <img src="/logo.png" alt="NUK" className="h-8 w-8 object-cover rounded-full" />
+            <span className="font-display text-xl tracking-tight whitespace-nowrap">- Armenia</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
             {NAV_ITEMS.map((l) => (
