@@ -16,7 +16,6 @@ import {
 import { ProductDetailSkeleton } from '@/components/product/ProductDetailSkeleton';
 import { StockBadge } from '@/components/product/StockBadge';
 import { VariantTable } from '@/components/product/VariantTable';
-import { formatPrice } from '@/utils/format';
 import { getAvailableValuesForCriterion } from '@/utils/variantResolver';
 import NotFoundPage from './NotFoundPage';
 
@@ -45,6 +44,8 @@ export default function ProductDetailPage() {
   }
 
   if (!group) return <NotFoundPage />;
+  // A group with no variants has nothing to display or buy.
+  if (group.variants.length === 0) return <NotFoundPage />;
 
   return <ProductDetailView group={group} onAddToCart={(msg) => toast(msg)} />;
 }
@@ -57,7 +58,6 @@ interface ProductDetailViewProps {
 function ProductDetailView({ group, onAddToCart }: ProductDetailViewProps) {
   const { selection, setCriterion, matchedVariant } = useVariantSelection(group);
 
-  const variantCount = group.variants.length;
   const breadcrumb = [
     { label: 'Home', to: '/' },
     { label: group.category.name, to: `/catalog/${group.category.slug}` },
@@ -104,21 +104,13 @@ function ProductDetailView({ group, onAddToCart }: ProductDetailViewProps) {
             <Badge tone="neutral" className="mb-3">
               {group.category.name}
             </Badge>
-            <h1 className="font-display text-4xl md:text-5xl leading-[1.05] mb-3 text-balance">
+            <h1 className="font-display text-3xl md:text-4xl leading-[1.05] mb-3 text-balance">
               {group.name}
             </h1>
             {group.description && (
               <p className="text-ink-600 text-pretty mb-6">{group.description}</p>
             )}
 
-            <div className="flex items-baseline gap-3 mb-1">
-              <div className="font-display text-3xl">
-                {matchedVariant ? formatPrice(matchedVariant.price) : '—'}
-              </div>
-              {variantCount > 1 && !matchedVariant && (
-                <div className="text-sm text-ink-500">Choose options to see price</div>
-              )}
-            </div>
             <div className="mb-8">
               {matchedVariant ? (
                 <StockBadge qty={matchedVariant.stockQty} />

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import type { NormalizedListingEntry } from '@/api/types';
 import { Badge } from '@/components/ui/Badge';
 import { ProductImage } from '@/components/ui/ProductImage';
-import { formatPriceRange } from '@/utils/format';
 import { CriteriaPreview } from './CriteriaPreview';
 
 export interface ProductGroupCardProps {
@@ -35,10 +34,9 @@ export function ProductGroupCard({ group }: ProductGroupCardProps) {
           )}
         </div>
         <div className="p-5">
-          <div className="flex items-start justify-between gap-3 mb-1">
+          <div className="flex items-start justify-between gap-3 mb-3">
             <h3 className="font-display text-xl text-balance leading-tight">{group.groupName}</h3>
           </div>
-          <div className="text-sm text-ink-700 mb-3">{formatPriceRange(group.priceRange)}</div>
           <CriteriaPreview availableCriteria={group.availableCriteria} />
         </div>
       </div>

@@ -47,24 +47,6 @@ export function CategorySidebar({ categories, totalCount, activeSlug }: Category
           );
         })}
       </ul>
-      <div className="mt-8">
-        <h3 className="text-xs uppercase tracking-wider text-ink-500 mb-3">Price range</h3>
-        <div className="text-sm text-ink-600">From $9 to $44</div>
-        <div className="mt-3 h-1.5 bg-cream-200 rounded-full relative">
-          <div
-            className="absolute h-1.5 rounded-full"
-            style={{ left: '10%', right: '10%', background: 'var(--accent)' }}
-          />
-          <div
-            className="absolute h-3 w-3 rounded-full -top-[3px]"
-            style={{ left: 'calc(10% - 6px)', background: 'var(--accent)' }}
-          />
-          <div
-            className="absolute h-3 w-3 rounded-full -top-[3px]"
-            style={{ right: 'calc(10% - 6px)', background: 'var(--accent)' }}
-          />
-        </div>
-      </div>
     </div>
   );
 }

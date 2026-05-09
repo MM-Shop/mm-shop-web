@@ -13,14 +13,8 @@ export function Footer() {
       <div className="max-w-[1280px] mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <div
-              className="h-7 w-7 rounded-full grid place-items-center"
-              style={{ background: 'var(--accent)' }}
-              aria-hidden="true"
-            >
-              <span className="font-display text-cream-50 text-base leading-none">m</span>
-            </div>
-            <span className="font-display text-lg">MM Shop</span>
+            <img src="/logo.png" alt="NUK" className="h-7 w-7 object-contain" />
+            <span className="font-display text-lg">NUK - Armenia</span>
           </div>
           <p className="text-sm text-ink-500 max-w-xs">
             Considered baby &amp; kids essentials, made for the long stretch from newborn to toddler.
@@ -86,7 +80,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-cream-200 px-6 py-4 max-w-[1280px] mx-auto flex justify-between text-xs text-ink-500">
-        <span>© 2026 MM Shop, Ltd.</span>
+        <span>© 2026 NUK - Armenia, Ltd.</span>
         <span>Made with quiet hands</span>
       </div>
     </footer>

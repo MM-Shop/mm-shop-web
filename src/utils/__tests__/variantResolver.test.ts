@@ -20,7 +20,7 @@ function variant(
   stockQty: number,
   isActive = true,
 ): NormalizedVariant {
-  return { id, sku: id, name: id, price: 9.99, stockQty, isActive, criteria };
+  return { id, sku: id, name: id, stockQty, isActive, criteria };
 }
 
 describe('criteriaValueKey', () => {
