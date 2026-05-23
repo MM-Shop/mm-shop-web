@@ -73,29 +73,23 @@ describe('getAvailableValuesForCriterion', () => {
     variant('v4', { color: clay, size: sizeM }, 4, false),
   ];
 
-  it('reachable depends on the held-fixed other selection', () => {
-    const result = getAvailableValuesForCriterion(variants, { color: sage }, 'size', [sizeS, sizeM]);
-    const sR = result.find((r) => criteriaValuesEqual(r.value, sizeS))!;
-    const mR = result.find((r) => criteriaValuesEqual(r.value, sizeM))!;
-    expect(sR.reachable).toBe(true);
-    expect(mR.reachable).toBe(true);
+  it('reachable when any variant carries the value', () => {
+    const result = getAvailableValuesForCriterion(variants, 'size', [sizeS, sizeM]);
+    expect(result.find((r) => criteriaValuesEqual(r.value, sizeS))!.reachable).toBe(true);
+    expect(result.find((r) => criteriaValuesEqual(r.value, sizeM))!.reachable).toBe(true);
   });
 
-  it('inStock honours stockQty: 0', () => {
-    const result = getAvailableValuesForCriterion(variants, { color: sage }, 'size', [sizeS, sizeM]);
+  it('inStock when at least one active variant with this value has stock', () => {
+    const result = getAvailableValuesForCriterion(variants, 'size', [sizeS, sizeM]);
+    // S → v1 (sage+S, 5, active) → in stock
     expect(result.find((r) => criteriaValuesEqual(r.value, sizeS))!.inStock).toBe(true);
+    // M → v2 (sage+M, 0) + v4 (clay+M, 4, inactive) → no active+stocked variant
     expect(result.find((r) => criteriaValuesEqual(r.value, sizeM))!.inStock).toBe(false);
   });
 
-  it('inStock honours isActive: false', () => {
-    const result = getAvailableValuesForCriterion(variants, { color: clay }, 'size', [sizeS, sizeM]);
-    expect(result.find((r) => criteriaValuesEqual(r.value, sizeS))!.inStock).toBe(true);
-    expect(result.find((r) => criteriaValuesEqual(r.value, sizeM))!.inStock).toBe(false);
-  });
-
-  it('unreachable when no variant has the combo', () => {
+  it('unreachable when no variant has the value at all', () => {
     const noMatch: NormalizedVariant[] = [variant('v1', { color: sage, size: sizeS }, 5)];
-    const result = getAvailableValuesForCriterion(noMatch, { color: sage }, 'size', [sizeS, sizeM]);
+    const result = getAvailableValuesForCriterion(noMatch, 'size', [sizeS, sizeM]);
     expect(result.find((r) => criteriaValuesEqual(r.value, sizeM))!.reachable).toBe(false);
   });
 });

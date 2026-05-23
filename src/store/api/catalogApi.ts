@@ -38,7 +38,20 @@ export const catalogApi = apiSlice.injectEndpoints({
         normalizeProductDetail(productGroupDetailResponseSchema.parse(raw)),
       providesTags: (_r, _e, slug) => [{ type: 'Product' as const, id: slug }],
     }),
+    getHomeProducts: build.query<NormalizedListResponse, void>({
+      query: () => ({ url: '/api/home-products' }),
+      transformResponse: (raw: unknown) =>
+        normalizeListResponse(productListResponseSchema.parse(raw)),
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.data.map((g) => ({ type: 'Products' as const, id: g.groupId })),
+              { type: 'Products' as const, id: 'HOME' },
+            ]
+          : [{ type: 'Products' as const, id: 'HOME' }],
+    }),
   }),
 });
 
-export const { useGetProductsQuery, useGetProductBySlugQuery } = catalogApi;
+export const { useGetProductsQuery, useGetProductBySlugQuery, useGetHomeProductsQuery } =
+  catalogApi;

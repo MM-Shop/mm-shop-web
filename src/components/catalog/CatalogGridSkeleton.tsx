@@ -6,7 +6,7 @@ export interface CatalogGridSkeletonProps {
 
 export function CatalogGridSkeleton({ count = 9 }: CatalogGridSkeletonProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div className="grid grid-cols-2 xl:grid-cols-3 gap-6">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="rounded-2xl border border-cream-200 overflow-hidden bg-cream-50">
           <Skeleton className="aspect-[5/4] rounded-none" />

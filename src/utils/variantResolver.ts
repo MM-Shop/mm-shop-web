@@ -42,22 +42,21 @@ export interface AvailableCriteriaOption {
   inStock: boolean;
 }
 
+/**
+ * For a given criterion, report each candidate value's reachability + stock state across
+ * the WHOLE variant set — independent of what the user has selected for other criteria.
+ * Clicking an option always rebuilds the rest of the selection (see `setCriterion`), so
+ * disabling based on the held-fixed selection would trap the user in dead ends.
+ */
 export function getAvailableValuesForCriterion(
   variants: readonly NormalizedVariant[],
-  currentSelection: Selection,
   targetSlug: string,
   allValues: readonly CriteriaValue[],
 ): AvailableCriteriaOption[] {
-  const others = Object.keys(currentSelection).filter((s) => s !== targetSlug);
   return allValues.map((cv) => {
     const matching = variants.filter((v) => {
       const have = v.criteria[targetSlug];
-      if (!have || !criteriaValuesEqual(have, cv)) return false;
-      return others.every((s) => {
-        const sel = currentSelection[s];
-        const h = v.criteria[s];
-        return h ? criteriaValuesEqual(sel, h) : false;
-      });
+      return have ? criteriaValuesEqual(have, cv) : false;
     });
     return {
       value: cv,
