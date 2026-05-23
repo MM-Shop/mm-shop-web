@@ -37,7 +37,7 @@ export function ProductImage({ url, alt, image, size = 240, className, showGlyph
       <img
         src={resolveImageUrl(url)}
         alt={alt ?? ''}
-        className={cn('object-cover', className)}
+        className={cn('object-contain', className)}
         loading="lazy"
       />
     );

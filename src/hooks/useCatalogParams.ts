@@ -10,12 +10,14 @@ function isSortKey(s: string | null): s is SortKey {
 export interface CatalogParams {
   sort: SortKey;
   page: number;
+  search: string;
 }
 
 export function useCatalogParams(): {
   params: CatalogParams;
   setSort: (sort: SortKey) => void;
   setPage: (page: number) => void;
+  setSearch: (search: string) => void;
 } {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -24,6 +26,8 @@ export function useCatalogParams(): {
 
   const rawPage = parseInt(searchParams.get('page') ?? '1', 10);
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+
+  const search = searchParams.get('search') ?? '';
 
   function setSort(next: SortKey) {
     setSearchParams((prev) => {
@@ -43,5 +47,16 @@ export function useCatalogParams(): {
     });
   }
 
-  return { params: { sort, page }, setSort, setPage };
+  function setSearch(next: string) {
+    setSearchParams((prev) => {
+      const sp = new URLSearchParams(prev);
+      const trimmed = next.trim();
+      if (trimmed) sp.set('search', trimmed);
+      else sp.delete('search');
+      sp.delete('page');
+      return sp;
+    });
+  }
+
+  return { params: { sort, page, search }, setSort, setPage, setSearch };
 }

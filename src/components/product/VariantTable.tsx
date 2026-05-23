@@ -10,11 +10,10 @@ export interface VariantTableProps {
 
 export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
   return (
-    <div className="rounded-2xl border border-cream-200 overflow-hidden">
-      <table className="w-full text-sm">
+    <div className="rounded-2xl border border-cream-200 overflow-x-auto">
+      <table className="w-full min-w-[480px] text-sm">
         <thead className="bg-cream-100/50 text-ink-500 text-xs uppercase tracking-wider">
           <tr>
-            <th className="text-left px-5 py-3 font-medium">SKU</th>
             {criteriaConfig.map((c) => (
               <th key={c.slug} className="text-left px-5 py-3 font-medium">
                 {c.name}
@@ -26,7 +25,6 @@ export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
         <tbody>
           {variants.map((v, i) => (
             <tr key={v.id} className={cn('border-t border-cream-200', i % 2 ? 'bg-cream-50/50' : '')}>
-              <td className="px-5 py-3 font-mono text-xs text-ink-700">{v.sku}</td>
               {criteriaConfig.map((c) => (
                 <td key={c.slug} className="px-5 py-3">
                   <CriteriaValueDisplay

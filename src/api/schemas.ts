@@ -12,13 +12,14 @@ export const listingCriterionConfigSchema = z.object({
   valueConfig: z.unknown(),
 });
 
-// Lazy nullable-children category tree (kept for forward-compat — currently unused on storefront).
+// Lazy nullable-children category tree.
 export interface CategoryNodeShape {
   id: string;
   parentId: string | null;
   name: string;
   slug: string;
   sortOrder: number;
+  imageUrl: string | null;
   productCount?: number;
   children: CategoryNodeShape[];
 }
@@ -30,6 +31,7 @@ export const categoryNodeSchema: z.ZodType<CategoryNodeShape> = z.lazy(() =>
     name: z.string(),
     slug: z.string(),
     sortOrder: z.number(),
+    imageUrl: z.string().nullable(),
     productCount: z.number().optional(),
     children: z.array(categoryNodeSchema),
   }),

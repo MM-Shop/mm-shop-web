@@ -10,6 +10,7 @@ import { Pagination } from '@/components/catalog/Pagination';
 import { ProductGroupCard } from '@/components/catalog/ProductGroupCard';
 import { ErrorBlock } from '@/components/ui/ErrorBlock';
 import { Icon } from '@/components/ui/Icon';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { Select } from '@/components/ui/Select';
 import { cn } from '@/utils/classNames';
 import type { NormalizedListingEntry } from '@/api/types';
@@ -33,9 +34,10 @@ function sortEntries(list: NormalizedListingEntry[], sort: SortKey): NormalizedL
 export default function CatalogPage() {
   const { categorySlug } = useParams<{ categorySlug?: string }>();
   const {
-    params: { sort, page },
+    params: { sort, page, search },
     setSort,
     setPage,
+    setSearch,
   } = useCatalogParams();
 
   const { data, isLoading, isFetching, error, refetch } = useGetProductsQuery({ perPage: 200 });
@@ -46,11 +48,15 @@ export default function CatalogPage() {
 
   const filteredSorted = useMemo(() => {
     if (!data) return [];
-    const filtered = categorySlug
+    let filtered = categorySlug
       ? data.data.filter((g) => g.categorySlug === categorySlug)
       : data.data;
+    const term = search.trim().toLowerCase();
+    if (term) {
+      filtered = filtered.filter((g) => g.groupName.toLowerCase().includes(term));
+    }
     return sortEntries(filtered, sort);
-  }, [data, categorySlug, sort]);
+  }, [data, categorySlug, sort, search]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSorted.length / PAGE_SIZE));
   const clampedPage = Math.min(page, totalPages);
@@ -78,9 +84,20 @@ export default function CatalogPage() {
           </h1>
           <div className="text-sm text-ink-500">
             {filteredSorted.length} {filteredSorted.length === 1 ? 'product' : 'products'}
+            {search.trim() && (
+              <>
+                {' '}for <span className="text-ink-700">“{search.trim()}”</span>
+              </>
+            )}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="w-64">
+            <SearchInput
+              value={search}
+              onChange={setSearch}
+            />
+          </div>
           <span className="text-xs text-ink-500 whitespace-nowrap">Sort by</span>
           <div className="w-44">
             <Select
@@ -95,7 +112,7 @@ export default function CatalogPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-8">
+      <div className="grid grid-cols-12 gap-y-8 md:gap-8">
         <aside className="col-span-12 md:col-span-3">
           <div className="sticky top-20">
             <CategorySidebar
@@ -117,16 +134,20 @@ export default function CatalogPage() {
           ) : pageItems.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
               <Icon name="package" size={32} className="mx-auto text-ink-400 mb-3" />
-              <div className="font-display text-2xl mb-1">Nothing here yet</div>
+              <div className="font-display text-2xl mb-1">
+                {search.trim() ? 'No matches' : 'Nothing here yet'}
+              </div>
               <div className="text-sm text-ink-500">
-                Try clearing the filter or pick a different category.
+                {search.trim()
+                  ? `Nothing matched “${search.trim()}”. Try a different term or clear the search.`
+                  : 'Try clearing the filter or pick a different category.'}
               </div>
             </div>
           ) : (
             <>
               <div
                 className={cn(
-                  'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 transition-opacity',
+                  'grid grid-cols-2 xl:grid-cols-3 gap-6 transition-opacity',
                   isFetching && !isLoading && 'opacity-60',
                 )}
               >

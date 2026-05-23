@@ -4,13 +4,15 @@ export function ProductDetailSkeleton() {
   return (
     <div className="max-w-[1280px] mx-auto px-6 py-10">
       <Skeleton className="h-4 w-60 mb-6" />
-      <div className="grid grid-cols-12 gap-12">
+      <div className="grid grid-cols-12 gap-y-12 md:gap-12">
         <div className="col-span-12 md:col-span-7">
-          <Skeleton className="aspect-[5/4] rounded-3xl" />
-          <div className="mt-3 grid grid-cols-4 gap-3">
-            {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="aspect-square rounded-xl" />
-            ))}
+          <div className="w-3/4 mx-auto">
+            <Skeleton className="aspect-[5/4] rounded-3xl" />
+            <div className="mt-3 grid grid-cols-4 gap-3">
+              {[0, 1, 2, 3].map((i) => (
+                <Skeleton key={i} className="aspect-square rounded-xl" />
+              ))}
+            </div>
           </div>
         </div>
         <div className="col-span-12 md:col-span-5">

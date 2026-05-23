@@ -97,12 +97,29 @@ export function useVariantSelection(group: NormalizedProductDetail): UseVariantS
       // 1) Direct match — accept
       if (findMatchingVariant(group.variants, next)) return next;
 
-      // 2) Find any active variant carrying this value for this slug; rebuild
-      //    full selection from its criteria so the user isn't left in a dead end.
-      const candidate = group.variants.find((v) => {
+      // 2) Pick a variant carrying this value and rebuild the rest of the selection
+      //    from it. Score candidates so we keep as much of the user's other picks as
+      //    possible and prefer an in-stock variant when overlap ties.
+      const carriers = group.variants.filter((v) => {
         const have = v.criteria[slug];
-        return v.isActive && have ? criteriaValuesEqual(have, value) : false;
+        return have ? criteriaValuesEqual(have, value) : false;
       });
+      const score = (v: typeof group.variants[number]) => {
+        let s = 0;
+        for (const cfg of group.criteriaConfig) {
+          if (cfg.slug === slug) continue;
+          const cur = prev[cfg.slug];
+          const have = v.criteria[cfg.slug];
+          if (cur && have && criteriaValuesEqual(cur, have)) s += 10;
+        }
+        if (v.isActive) s += 2;
+        if (v.stockQty > 0) s += 1;
+        return s;
+      };
+      const candidate = carriers.reduce<typeof group.variants[number] | null>(
+        (best, v) => (best === null || score(v) > score(best) ? v : best),
+        null,
+      );
       if (candidate) {
         const reset: Selection = {};
         for (const cfg of group.criteriaConfig) {
@@ -112,7 +129,7 @@ export function useVariantSelection(group: NormalizedProductDetail): UseVariantS
         return reset;
       }
 
-      // 3) No matching variant at all — accept partial selection
+      // 3) No variant carries this value — accept partial selection
       return next;
     });
   }
