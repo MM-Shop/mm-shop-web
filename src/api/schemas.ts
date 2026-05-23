@@ -61,11 +61,19 @@ export const listingEntrySchema = z.object({
       .nullable()
       .transform((v) => v ?? []),
   ),
+  primaryImageUrl: z.string().nullable().optional(),
 });
 
 export const productListResponseSchema = z.object({
   data: z.array(listingEntrySchema),
   pagination: paginationSchema,
+});
+
+// Per-variant image rows are returned snake_case from the API's jsonb_build_object.
+export const variantImageSchema = z.object({
+  id: z.string(),
+  url: z.string(),
+  sort_order: z.number(),
 });
 
 export const variantSchema = z.object({
@@ -75,6 +83,7 @@ export const variantSchema = z.object({
   stockQty: z.number(),
   isActive: z.boolean(),
   criteria: z.record(z.string(), rawCriteriaValueSchema),
+  images: z.array(variantImageSchema).default([]),
 });
 
 export const productGroupDetailResponseSchema = z.object({

@@ -99,6 +99,7 @@ export function normalizeListingEntry(raw: RawListingEntry): NormalizedListingEn
     availableCriteria,
     criteriaConfig: synthesizedConfig,
     image: hashGlyph(raw.groupSlug, raw.categorySlug),
+    primaryImageUrl: raw.primaryImageUrl ?? null,
   };
 }
 
@@ -126,6 +127,11 @@ export function normalizeProductDetail(raw: RawProductDetail): NormalizedProduct
       stockQty: v.stockQty,
       isActive: v.isActive,
       criteria,
+      images: v.images.map((img) => ({
+        id: img.id,
+        url: img.url,
+        sortOrder: img.sort_order,
+      })),
     };
   });
 

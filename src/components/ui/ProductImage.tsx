@@ -1,4 +1,5 @@
 import { cn } from '@/utils/classNames';
+import { resolveImageUrl } from '@/utils/imageUrl';
 import { Icon, type IconName } from './Icon';
 
 export interface ProductImageData {
@@ -8,7 +9,11 @@ export interface ProductImageData {
 }
 
 export interface ProductImageProps {
-  image: ProductImageData;
+  /** Real image URL from the API (e.g. "/uploads/abc.png"). When set, renders a photo. */
+  url?: string | null;
+  alt?: string;
+  /** Glyph fallback used when no `url` is provided. */
+  image?: ProductImageData;
   size?: number;
   className?: string;
   showGlyph?: boolean;
@@ -26,7 +31,18 @@ const GLYPH_TO_ICON: Record<string, IconName> = {
   shirt: 'g-shirt',
 };
 
-export function ProductImage({ image, size = 240, className, showGlyph = true }: ProductImageProps) {
+export function ProductImage({ url, alt, image, size = 240, className, showGlyph = true }: ProductImageProps) {
+  if (url) {
+    return (
+      <img
+        src={resolveImageUrl(url)}
+        alt={alt ?? ''}
+        className={cn('object-cover', className)}
+        loading="lazy"
+      />
+    );
+  }
+
   const hue = image?.hue ?? 30;
   const sat = image?.sat ?? 40;
   const glyph = image?.glyph ?? 'package';

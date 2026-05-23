@@ -35,6 +35,12 @@ export interface ProductImage {
   glyph: string;
 }
 
+export interface VariantImage {
+  id: string;
+  url: string;
+  sortOrder: number;
+}
+
 export interface NormalizedListingEntry {
   groupId: string;
   groupName: string;
@@ -47,6 +53,8 @@ export interface NormalizedListingEntry {
   /** Synthesized client-side from the slug→valueType heuristic since the listing doesn't carry it. */
   criteriaConfig: CriterionConfig[];
   image: ProductImage;
+  /** Server-provided first-variant photo for the card. Null when no variant has images yet. */
+  primaryImageUrl: string | null;
 }
 
 export interface NormalizedListResponse {
@@ -61,6 +69,7 @@ export interface NormalizedVariant {
   stockQty: number;
   isActive: boolean;
   criteria: Record<string, CriteriaValue>;
+  images: VariantImage[];
 }
 
 export interface NormalizedProductDetail {

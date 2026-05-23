@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import type { NormalizedProductDetail } from '@/api/types';
 import { useGetProductBySlugQuery } from '@/store/api/catalogApi';
@@ -58,6 +59,17 @@ interface ProductDetailViewProps {
 function ProductDetailView({ group, onAddToCart }: ProductDetailViewProps) {
   const { selection, setCriterion, matchedVariant } = useVariantSelection(group);
 
+  const variantImages = matchedVariant?.images ?? [];
+  // Reset the active thumb in-render when the variant changes (React's "reset on prop change"
+  // pattern), so we never point past the new variant's gallery.
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [activeVariantId, setActiveVariantId] = useState(matchedVariant?.id);
+  if (matchedVariant?.id !== activeVariantId) {
+    setActiveVariantId(matchedVariant?.id);
+    setActiveIdx(0);
+  }
+  const activeImage = variantImages[activeIdx] ?? variantImages[0];
+
   const breadcrumb = [
     { label: 'Home', to: '/' },
     { label: group.category.name, to: `/catalog/${group.category.slug}` },
@@ -78,24 +90,45 @@ function ProductDetailView({ group, onAddToCart }: ProductDetailViewProps) {
       <div className="grid grid-cols-12 gap-12">
         <div className="col-span-12 md:col-span-7">
           <div className="aspect-[5/4] rounded-3xl overflow-hidden">
-            <ProductImage image={group.image} className="h-full w-full" size={520} />
+            <ProductImage
+              url={activeImage?.url}
+              alt={group.name}
+              image={group.image}
+              className="h-full w-full"
+              size={520}
+            />
           </div>
           <div className="mt-3 grid grid-cols-4 gap-3">
-            {[0, 1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className={
-                  'aspect-square rounded-xl overflow-hidden border-2 ' +
-                  (i === 0 ? 'border-ink-900' : 'border-transparent')
-                }
-              >
-                <ProductImage
-                  image={{ ...group.image, hue: (group.image.hue + i * 12) % 360 }}
-                  className="h-full w-full"
-                  size={120}
-                />
-              </div>
-            ))}
+            {variantImages.length > 0
+              ? variantImages.map((img, i) => (
+                  <button
+                    key={img.id}
+                    type="button"
+                    onClick={() => setActiveIdx(i)}
+                    className={
+                      'aspect-square rounded-xl overflow-hidden border-2 transition ' +
+                      (activeIdx === i ? 'border-ink-900' : 'border-transparent hover:border-cream-300')
+                    }
+                    aria-label={`Show image ${i + 1} of ${variantImages.length}`}
+                  >
+                    <ProductImage url={img.url} alt="" className="h-full w-full" size={120} />
+                  </button>
+                ))
+              : [0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className={
+                      'aspect-square rounded-xl overflow-hidden border-2 ' +
+                      (i === 0 ? 'border-ink-900' : 'border-transparent')
+                    }
+                  >
+                    <ProductImage
+                      image={{ ...group.image, hue: (group.image.hue + i * 12) % 360 }}
+                      className="h-full w-full"
+                      size={120}
+                    />
+                  </div>
+                ))}
           </div>
         </div>
 

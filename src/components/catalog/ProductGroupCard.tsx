@@ -17,8 +17,10 @@ export function ProductGroupCard({ group }: ProductGroupCardProps) {
       <div className="rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden transition hover:shadow-card hover:-translate-y-0.5 duration-200">
         <div className="relative aspect-[5/4] overflow-hidden">
           <ProductImage
+            url={group.primaryImageUrl ?? undefined}
+            alt={group.groupName}
             image={group.image}
-            className="absolute inset-0 transition group-hover:scale-105 duration-500"
+            className="absolute inset-0 h-full w-full transition group-hover:scale-105 duration-500"
           />
           <div className="absolute top-3 left-3">
             <Badge tone="neutral" className="bg-cream-50/90 backdrop-blur">
