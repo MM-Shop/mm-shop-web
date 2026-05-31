@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useGetProductsQuery, type SortKey } from '@/store/api/catalogApi';
 import { useCatalogParams } from '@/hooks/useCatalogParams';
 import { useDerivedCategories } from '@/hooks/useDerivedCategories';
@@ -32,6 +33,7 @@ function sortEntries(list: NormalizedListingEntry[], sort: SortKey): NormalizedL
 }
 
 export default function CatalogPage() {
+  const { t } = useTranslation('catalog');
   const { categorySlug } = useParams<{ categorySlug?: string }>();
   const {
     params: { sort, page, search },
@@ -53,7 +55,11 @@ export default function CatalogPage() {
       : data.data;
     const term = search.trim().toLowerCase();
     if (term) {
-      filtered = filtered.filter((g) => g.groupName.toLowerCase().includes(term));
+      filtered = filtered.filter(
+        (g) =>
+          g.groupName.toLowerCase().includes(term) ||
+          g.groupNameOriginal.toLowerCase().includes(term),
+      );
     }
     return sortEntries(filtered, sort);
   }, [data, categorySlug, sort, search]);
@@ -68,8 +74,8 @@ export default function CatalogPage() {
   }, [clampedPage, page, setPage]);
 
   const breadcrumbItems = [
-    { label: 'Home', to: '/' },
-    { label: 'Catalog', to: '/catalog' },
+    { label: t('breadcrumb.home'), to: '/' },
+    { label: t('breadcrumb.catalog'), to: '/catalog' },
     ...(activeCategory ? [{ label: activeCategory.name }] : []),
   ];
 
@@ -80,13 +86,13 @@ export default function CatalogPage() {
       <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
         <div>
           <h1 className="font-display text-4xl mb-2">
-            {activeCategory ? activeCategory.name : 'All products'}
+            {activeCategory ? activeCategory.name : t('title.all')}
           </h1>
           <div className="text-sm text-ink-500">
-            {filteredSorted.length} {filteredSorted.length === 1 ? 'product' : 'products'}
+            {filteredSorted.length} {filteredSorted.length === 1 ? t('count.product') : t('count.products')}
             {search.trim() && (
               <>
-                {' '}for <span className="text-ink-700">“{search.trim()}”</span>
+                {' '}{t('count.for')} <span className="text-ink-700">"{search.trim()}"</span>
               </>
             )}
           </div>
@@ -98,15 +104,15 @@ export default function CatalogPage() {
               onChange={setSearch}
             />
           </div>
-          <span className="text-xs text-ink-500 whitespace-nowrap">Sort by</span>
+          <span className="text-xs text-ink-500 whitespace-nowrap">{t('sort.label')}</span>
           <div className="w-44">
             <Select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              aria-label="Sort"
+              aria-label={t('sort.label')}
             >
-              <option value="name">Name (A–Z)</option>
-              <option value="newest">Newest first</option>
+              <option value="name">{t('sort.name')}</option>
+              <option value="newest">{t('sort.newest')}</option>
             </Select>
           </div>
         </div>
@@ -125,8 +131,8 @@ export default function CatalogPage() {
         <div className="col-span-12 md:col-span-9">
           {error ? (
             <ErrorBlock
-              title="We couldn’t load the catalog"
-              message="Check your connection or try again."
+              title={t('errors.load')}
+              message={t('errors.message')}
               onRetry={() => void refetch()}
             />
           ) : isLoading ? (
@@ -135,12 +141,12 @@ export default function CatalogPage() {
             <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
               <Icon name="package" size={32} className="mx-auto text-ink-400 mb-3" />
               <div className="font-display text-2xl mb-1">
-                {search.trim() ? 'No matches' : 'Nothing here yet'}
+                {search.trim() ? t('empty.noMatchesTitle') : t('empty.nothingTitle')}
               </div>
               <div className="text-sm text-ink-500">
                 {search.trim()
-                  ? `Nothing matched “${search.trim()}”. Try a different term or clear the search.`
-                  : 'Try clearing the filter or pick a different category.'}
+                  ? t('empty.noMatchesMessage', { term: search.trim() })
+                  : t('empty.nothingMessage')}
               </div>
             </div>
           ) : (

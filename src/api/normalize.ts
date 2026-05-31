@@ -91,6 +91,7 @@ export function normalizeListingEntry(raw: RawListingEntry): NormalizedListingEn
   return {
     groupId: raw.groupId,
     groupName: raw.groupName,
+    groupNameOriginal: raw.groupNameOriginal,
     groupSlug: raw.groupSlug,
     categoryId: raw.categoryId,
     categoryName: raw.categoryName,

@@ -1,0 +1,26 @@
+{
+  "allVariants": "All variants",
+  "variantTable": {
+    "stockHeader": "Stock"
+  },
+  "pickCombination": "Pick a combination",
+  "stock": {
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "onlyLeft": "Only {{count}} left"
+  },
+  "criteria": {
+    "yes": "Yes",
+    "no": "No",
+    "unavailable": "unavailable",
+    "outOfStock": "out of stock",
+    "out": "out"
+  },
+  "errors": {
+    "load": "We couldn't load this product",
+    "message": "Check your connection or try again."
+  },
+  "breadcrumb": {
+    "home": "Home"
+  }
+}

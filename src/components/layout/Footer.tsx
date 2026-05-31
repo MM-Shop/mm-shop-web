@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useGetCategoriesQuery } from '@/store/api/categoriesApi';
 import { Icon } from '@/components/ui/Icon';
 
@@ -7,6 +8,7 @@ const CONTACT_EMAIL = 'sevoyanhov@gmail.com';
 const INSTAGRAM_URL = 'https://www.instagram.com/nukarmenia/';
 
 export function Footer() {
+  const { t } = useTranslation('common');
   const { data: categories } = useGetCategoriesQuery();
   const sortedCategories = [...(categories ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
 
@@ -19,15 +21,15 @@ export function Footer() {
             <span className="font-display text-lg">- Armenia</span>
           </div>
           <p className="text-sm text-ink-500 max-w-xs">
-            Considered baby &amp; kids essentials, made for the long stretch from newborn to toddler.
+            {t('footer.description')}
           </p>
         </div>
         <div>
-          <h4 className="text-xs uppercase tracking-wider text-ink-500 mb-3">Categories</h4>
+          <h4 className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('footer.categories')}</h4>
           <ul className="flex flex-col gap-2 text-sm text-ink-700">
             <li>
               <Link to="/catalog" className="hover:text-ink-900 transition">
-                All Categories
+                {t('nav.allCategories')}
               </Link>
             </li>
             {sortedCategories.map((c) => (
@@ -40,7 +42,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="text-xs uppercase tracking-wider text-ink-500 mb-3">Contact</h4>
+          <h4 className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('footer.contact')}</h4>
           <ul className="flex flex-col gap-2 text-sm text-ink-700">
             <li>
               <a
@@ -75,8 +77,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-cream-200 px-6 py-4 max-w-[1280px] mx-auto flex justify-between text-xs text-ink-500">
-        <span>© 2026 NUK - Armenia, Ltd.</span>
-        <span>Made with quiet hands</span>
+        <span>{t('footer.copyright')}</span>
+        <span>{t('footer.tagline')}</span>
       </div>
     </footer>
   );

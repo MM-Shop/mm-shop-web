@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useGetHomeProductsQuery } from '@/store/api/catalogApi';
 import { useGetCategoriesQuery } from '@/store/api/categoriesApi';
 import { ProductGroupCard } from '@/components/catalog/ProductGroupCard';
@@ -7,6 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { resolveImageUrl } from '@/utils/imageUrl';
 
 export default function HomePage() {
+  const { t } = useTranslation('home');
   const productsQ = useGetHomeProductsQuery();
   const categoriesQ = useGetCategoriesQuery();
 
@@ -31,19 +33,19 @@ export default function HomePage() {
             className="h-16 min-[600px]:h-14 min-[850px]:h-28 w-auto object-contain"
           />
           <div className="mt-2 min-[850px]:mt-4 text-3xl min-[600px]:text-lg min-[850px]:text-4xl font-semibold tracking-[0.18em] uppercase text-white leading-tight">
-            <span className="block">Growing</span>
-            <span className="block">Happily and</span>
-            <span className="block">Naturally</span>
+            <span className="block">{t('hero.line1')}</span>
+            <span className="block">{t('hero.line2')}</span>
+            <span className="block">{t('hero.line3')}</span>
           </div>
         </div>
       </section>
 
       <section>
-        <h2 className="font-display text-3xl md:text-4xl mb-6">Popular</h2>
+        <h2 className="font-display text-3xl md:text-4xl mb-6">{t('popular')}</h2>
         {productsQ.error ? (
           <ErrorBlock
-            title="We couldn’t load popular products"
-            message="Check your connection or try again."
+            title={t('errors.popularProducts')}
+            message={t('errors.message')}
             onRetry={() => void productsQ.refetch()}
           />
         ) : productsQ.isLoading ? (
@@ -55,9 +57,9 @@ export default function HomePage() {
         ) : products.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
             <Icon name="package" size={32} className="mx-auto text-ink-400 mb-3" />
-            <div className="font-display text-2xl mb-1">Nothing featured yet</div>
+            <div className="font-display text-2xl mb-1">{t('products.noneTitle')}</div>
             <div className="text-sm text-ink-500">
-              Check back soon for highlighted products.
+              {t('products.noneMessage')}
             </div>
           </div>
         ) : (
@@ -70,11 +72,11 @@ export default function HomePage() {
       </section>
 
       <section>
-        <h2 className="font-display text-3xl md:text-4xl mb-6">Categories</h2>
+        <h2 className="font-display text-3xl md:text-4xl mb-6">{t('categories')}</h2>
         {categoriesQ.error ? (
           <ErrorBlock
-            title="We couldn’t load categories"
-            message="Check your connection or try again."
+            title={t('errors.categories')}
+            message={t('errors.message')}
             onRetry={() => void categoriesQ.refetch()}
           />
         ) : categoriesQ.isLoading ? (
@@ -86,7 +88,7 @@ export default function HomePage() {
         ) : categories.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
             <Icon name="layers" size={32} className="mx-auto text-ink-400 mb-3" />
-            <div className="font-display text-2xl mb-1">No categories yet</div>
+            <div className="font-display text-2xl mb-1">{t('categoryList.noneTitle')}</div>
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

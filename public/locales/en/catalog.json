@@ -1,0 +1,37 @@
+{
+  "title": {
+    "all": "All products"
+  },
+  "sort": {
+    "label": "Sort by",
+    "name": "Name (A–Z)",
+    "newest": "Newest first"
+  },
+  "count": {
+    "product": "product",
+    "products": "products",
+    "for": "for"
+  },
+  "empty": {
+    "noMatchesTitle": "No matches",
+    "nothingTitle": "Nothing here yet",
+    "noMatchesMessage": "Nothing matched \"{{term}}\". Try a different term or clear the search.",
+    "nothingMessage": "Try clearing the filter or pick a different category."
+  },
+  "card": {
+    "variantCount_one": "{{count}} variant",
+    "variantCount_other": "{{count}} variants"
+  },
+  "sidebar": {
+    "category": "Category",
+    "allProducts": "All products"
+  },
+  "errors": {
+    "load": "We couldn't load the catalog",
+    "message": "Check your connection or try again."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "catalog": "Catalog"
+  }
+}

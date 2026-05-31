@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { CriterionConfig, NormalizedVariant } from '@/api/types';
 import { cn } from '@/utils/classNames';
 import { CriteriaValueDisplay } from './CriteriaValueDisplay';
@@ -9,6 +10,7 @@ export interface VariantTableProps {
 }
 
 export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
+  const { t } = useTranslation('product');
   return (
     <div className="rounded-2xl border border-cream-200 overflow-x-auto">
       <table className="w-full min-w-[480px] text-sm">
@@ -19,7 +21,7 @@ export function VariantTable({ variants, criteriaConfig }: VariantTableProps) {
                 {c.name}
               </th>
             ))}
-            <th className="text-left px-5 py-3 font-medium">Stock</th>
+            <th className="text-left px-5 py-3 font-medium">{t('variantTable.stockHeader')}</th>
           </tr>
         </thead>
         <tbody>

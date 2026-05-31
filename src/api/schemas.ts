@@ -49,6 +49,7 @@ export const paginationSchema = z.object({
 export const listingEntrySchema = z.object({
   groupId: z.string(),
   groupName: z.string(),
+  groupNameOriginal: z.string(),
   groupSlug: z.string(),
   categoryId: z.string(),
   categoryName: z.string(),
