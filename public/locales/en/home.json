@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "line1": "Growing",
+    "line2": "Happily and",
+    "line3": "Naturally"
+  },
+  "popular": "Popular",
+  "categories": "Categories",
+  "products": {
+    "noneTitle": "Nothing featured yet",
+    "noneMessage": "Check back soon for highlighted products."
+  },
+  "categoryList": {
+    "noneTitle": "No categories yet"
+  },
+  "errors": {
+    "popularProducts": "We couldn't load popular products",
+    "categories": "We couldn't load categories",
+    "message": "Check your connection or try again."
+  }
+}

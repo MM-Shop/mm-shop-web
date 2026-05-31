@@ -1,0 +1,37 @@
+{
+  "title": {
+    "all": "Բոլոր ապրանքները"
+  },
+  "sort": {
+    "label": "Դասավորել ըստ",
+    "name": "Անուն (Ա–Ֆ)",
+    "newest": "Նորերը առաջ"
+  },
+  "count": {
+    "product": "ապրանք",
+    "products": "ապրանք",
+    "for": "որ"
+  },
+  "empty": {
+    "noMatchesTitle": "Ոչ մի արդյունք",
+    "nothingTitle": "Դեռ ոչինչ չկա",
+    "noMatchesMessage": "«{{term}}»-ը ոչ մի արդյունք չտվեց: Փորձեք այլ բառ կամ մաքրեք որոնումը:",
+    "nothingMessage": "Փորձեք հեռացնել ֆիլտրը կամ ընտրեք ուրիշ կատեգորիա:"
+  },
+  "card": {
+    "variantCount_one": "{{count}} տարբերակ",
+    "variantCount_other": "{{count}} տարբերակ"
+  },
+  "sidebar": {
+    "category": "Կատեգորիա",
+    "allProducts": "Բոլոր ապրանքները"
+  },
+  "errors": {
+    "load": "Չհաջողվեց բեռնել կատալոգը",
+    "message": "Ստուգեք կապը և կրկին փորձեք:"
+  },
+  "breadcrumb": {
+    "home": "Գլխավոր",
+    "catalog": "Կատալոգ"
+  }
+}

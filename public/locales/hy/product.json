@@ -1,0 +1,26 @@
+{
+  "allVariants": "Բոլոր տարբերակները",
+  "variantTable": {
+    "stockHeader": "Առկայություն"
+  },
+  "pickCombination": "Ընտրեք համադրություն",
+  "stock": {
+    "inStock": "Կա",
+    "outOfStock": "Վերջացած",
+    "onlyLeft": "Մնաց {{count}} հատ"
+  },
+  "criteria": {
+    "yes": "Այո",
+    "no": "Ոչ",
+    "unavailable": "անհասանելի",
+    "outOfStock": "վերջացած",
+    "out": "վերջ"
+  },
+  "errors": {
+    "load": "Չհաջողվեց բեռնել ապրանքը",
+    "message": "Ստուգեք կապը և կրկին փորձեք:"
+  },
+  "breadcrumb": {
+    "home": "Գլխավոր"
+  }
+}

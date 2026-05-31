@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "allCategories": "All Categories",
+    "home": "Home",
+    "catalog": "Catalog",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "search": {
+    "placeholder": "Search products…",
+    "label": "Search products",
+    "clearLabel": "Clear search",
+    "open": "Open search",
+    "close": "Close search"
+  },
+  "footer": {
+    "categories": "Categories",
+    "contact": "Contact",
+    "copyright": "© 2026 NUK - Armenia, Ltd.",
+    "tagline": "Made with quiet hands",
+    "description": "Considered baby & kids essentials, made for the long stretch from newborn to toddler."
+  },
+  "errors": {
+    "defaultTitle": "Something went wrong",
+    "defaultMessage": "We couldn't load this just now.",
+    "retry": "Try again"
+  },
+  "pagination": {
+    "prev": "Previous page",
+    "next": "Next page"
+  },
+  "notFound": {
+    "message": "This page wandered off. Probably looking for the pacifier.",
+    "backHome": "Back home"
+  }
+}

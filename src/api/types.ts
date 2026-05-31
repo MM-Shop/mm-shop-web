@@ -44,6 +44,7 @@ export interface VariantImage {
 export interface NormalizedListingEntry {
   groupId: string;
   groupName: string;
+  groupNameOriginal: string;
   groupSlug: string;
   categoryId: string;
   categoryName: string;

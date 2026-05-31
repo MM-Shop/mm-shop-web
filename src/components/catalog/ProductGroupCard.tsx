@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { NormalizedListingEntry } from '@/api/types';
 import { Badge } from '@/components/ui/Badge';
 import { ProductImage } from '@/components/ui/ProductImage';
@@ -9,6 +10,7 @@ export interface ProductGroupCardProps {
 }
 
 export function ProductGroupCard({ group }: ProductGroupCardProps) {
+  const { t } = useTranslation('catalog');
   return (
     <Link
       to={`/product/${group.groupSlug}`}
@@ -30,7 +32,7 @@ export function ProductGroupCard({ group }: ProductGroupCardProps) {
           {group.variantCount > 1 && (
             <div className="absolute top-3 right-3">
               <Badge tone="neutral" className="bg-cream-50/90 backdrop-blur">
-                {group.variantCount} variants
+                {t('card.variantCount', { count: group.variantCount })}
               </Badge>
             </div>
           )}
