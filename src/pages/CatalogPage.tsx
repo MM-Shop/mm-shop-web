@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useGetProductsQuery, type SortKey } from '@/store/api/catalogApi';
@@ -17,6 +17,9 @@ import { cn } from '@/utils/classNames';
 import type { NormalizedListingEntry } from '@/api/types';
 
 const PAGE_SIZE = 9;
+
+// The site header is sticky (h-16), so park the list top just below it.
+const SCROLL_OFFSET = 80;
 
 function sortEntries(list: NormalizedListingEntry[], sort: SortKey): NormalizedListingEntry[] {
   const arr = [...list];
@@ -41,6 +44,7 @@ export default function CatalogPage() {
     setPage,
     setSearch,
   } = useCatalogParams();
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const { data, isLoading, isFetching, error, refetch } = useGetProductsQuery({ perPage: 200 });
 
@@ -72,6 +76,21 @@ export default function CatalogPage() {
   useEffect(() => {
     if (clampedPage !== page) setPage(clampedPage);
   }, [clampedPage, page, setPage]);
+
+  // Paging keeps the scroll position, which lands the user mid-list (or past the
+  // end of a shorter page). Bring the top of the results back into view.
+  function handlePageChange(next: number) {
+    setPage(next);
+    const el = resultsRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    });
+  }
 
   const breadcrumbItems = [
     { label: t('breadcrumb.home'), to: '/' },
@@ -128,7 +147,7 @@ export default function CatalogPage() {
             />
           </div>
         </aside>
-        <div className="col-span-12 md:col-span-9">
+        <div className="col-span-12 md:col-span-9" ref={resultsRef}>
           {error ? (
             <ErrorBlock
               title={t('errors.load')}
@@ -164,7 +183,7 @@ export default function CatalogPage() {
               <Pagination
                 page={clampedPage}
                 totalPages={totalPages}
-                onChange={setPage}
+                onChange={handlePageChange}
               />
             </>
           )}
