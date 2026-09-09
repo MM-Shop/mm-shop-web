@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/utils/classNames';
 
@@ -8,6 +9,7 @@ export interface PaginationProps {
 }
 
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
+  const { t } = useTranslation('common');
   if (totalPages <= 1) return null;
 
   return (
@@ -19,7 +21,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         type="button"
         disabled={page === 1}
         onClick={() => onChange(page - 1)}
-        aria-label="Previous page"
+        aria-label={t('pagination.prev')}
         className="h-9 w-9 grid place-items-center rounded-lg text-ink-700 hover:bg-cream-100 disabled:opacity-30 disabled:cursor-not-allowed"
       >
         <Icon name="chevron-left" size={16} />
@@ -46,7 +48,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         type="button"
         disabled={page === totalPages}
         onClick={() => onChange(page + 1)}
-        aria-label="Next page"
+        aria-label={t('pagination.next')}
         className="h-9 w-9 grid place-items-center rounded-lg text-ink-700 hover:bg-cream-100 disabled:opacity-30 disabled:cursor-not-allowed"
       >
         <Icon name="chevron-right" size={16} />

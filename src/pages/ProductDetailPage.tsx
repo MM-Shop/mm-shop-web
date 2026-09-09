@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { NormalizedProductDetail } from '@/api/types';
 import { useGetProductBySlugQuery } from '@/store/api/catalogApi';
 import { useVariantSelection } from '@/hooks/useVariantSelection';
@@ -30,13 +31,7 @@ export default function ProductDetailPage() {
     const status = 'status' in error ? error.status : undefined;
     if (status === 404) return <NotFoundPage />;
     return (
-      <div className="max-w-[1280px] mx-auto px-6 py-10">
-        <ErrorBlock
-          title="We couldn’t load this product"
-          message="Check your connection or try again."
-          onRetry={() => void refetch()}
-        />
-      </div>
+      <ProductDetailError onRetry={() => void refetch()} />
     );
   }
 
@@ -46,11 +41,21 @@ export default function ProductDetailPage() {
   return <ProductDetailView group={group} />;
 }
 
+function ProductDetailError({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation('product');
+  return (
+    <div className="max-w-[1280px] mx-auto px-6 py-10">
+      <ErrorBlock title={t('errors.load')} message={t('errors.message')} onRetry={onRetry} />
+    </div>
+  );
+}
+
 interface ProductDetailViewProps {
   group: NormalizedProductDetail;
 }
 
 function ProductDetailView({ group }: ProductDetailViewProps) {
+  const { t } = useTranslation('product');
   const { selection, setCriterion, matchedVariant } = useVariantSelection(group);
 
   const variantImages = matchedVariant?.images ?? [];
@@ -65,7 +70,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
   const activeImage = variantImages[activeIdx] ?? variantImages[0];
 
   const breadcrumb = [
-    { label: 'Home', to: '/' },
+    { label: t('breadcrumb.home'), to: '/' },
     { label: group.category.name, to: `/catalog/${group.category.slug}` },
     { label: group.name },
   ];
@@ -131,7 +136,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
               {matchedVariant ? (
                 <StockBadge qty={matchedVariant.stockQty} />
               ) : (
-                <span className="text-sm text-ink-500">Pick a combination</span>
+                <span className="text-sm text-ink-500">{t('pickCombination')}</span>
               )}
               {matchedVariant && (
                 <span className="ml-3 text-xs text-ink-400 font-mono">{matchedVariant.sku}</span>
@@ -152,7 +157,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
                     <div className="flex items-baseline justify-between mb-2.5">
                       <label className="text-sm font-medium text-ink-900">{cfg.name}</label>
                       {sel && (
-                        <span className="text-sm text-ink-500">{selectionSummary(sel)}</span>
+                        <span className="text-sm text-ink-500">{selectionSummary(sel, t('criteria.yes'), t('criteria.no'))}</span>
                       )}
                     </div>
                     <CriterionSelector
@@ -171,7 +176,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
       </div>
 
       <section className="mt-20">
-        <h2 className="font-display text-2xl mb-6">All variants</h2>
+        <h2 className="font-display text-2xl mb-6">{t('allVariants')}</h2>
         <VariantTable variants={group.variants} criteriaConfig={group.criteriaConfig} />
       </section>
     </div>

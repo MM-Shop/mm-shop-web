@@ -1,4 +1,5 @@
 import { forwardRef, type FormEvent, type InputHTMLAttributes } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from './Icon';
 import { cn } from '@/utils/classNames';
 
@@ -17,14 +18,17 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
     onChange,
     onClear,
     onSubmit,
-    placeholder = 'Search products…',
+    placeholder,
     className,
     inputClassName,
-    'aria-label': ariaLabel = 'Search products',
+    'aria-label': ariaLabel,
     ...rest
   },
   ref,
 ) {
+  const { t } = useTranslation('common');
+  const resolvedPlaceholder = placeholder ?? t('search.placeholder');
+  const resolvedAriaLabel = ariaLabel ?? t('search.label');
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     onSubmit?.(value.trim());
@@ -49,8 +53,8 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        aria-label={ariaLabel}
+        placeholder={resolvedPlaceholder}
+        aria-label={resolvedAriaLabel}
         className={cn(
           'w-full h-10 pl-9 pr-9 rounded-lg border bg-cream-50/60 text-ink-900 text-sm placeholder:text-ink-400 transition',
           'border-ink-900/12 focus:border-ink-900/40 focus:bg-cream-50 focus:ring-2 focus:ring-ink-900/5',
@@ -64,7 +68,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         <button
           type="button"
           onClick={handleClear}
-          aria-label="Clear search"
+          aria-label={t('search.clearLabel')}
           className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 grid place-items-center rounded-md text-ink-500 hover:bg-cream-100 hover:text-ink-700 transition"
         >
           <Icon name="close" size={14} />

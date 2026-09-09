@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { DerivedCategory } from '@/hooks/useDerivedCategories';
 import { cn } from '@/utils/classNames';
 
@@ -10,10 +11,11 @@ export interface CategorySidebarProps {
 
 export function CategorySidebar({ categories, totalCount, activeSlug }: CategorySidebarProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation('catalog');
 
   return (
     <div>
-      <h3 className="text-xs uppercase tracking-wider text-ink-500 mb-3">Category</h3>
+      <h3 className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('sidebar.category')}</h3>
       <ul className="flex flex-col gap-0.5">
         <li>
           <button
@@ -24,7 +26,7 @@ export function CategorySidebar({ categories, totalCount, activeSlug }: Category
               !activeSlug ? 'bg-ink-900 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
             )}
           >
-            <span>All products</span>
+            <span>{t('sidebar.allProducts')}</span>
             <span className="text-xs opacity-70">{totalCount}</span>
           </button>
         </li>
