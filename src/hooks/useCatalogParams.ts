@@ -50,8 +50,9 @@ export function useCatalogParams(): {
   function setSearch(next: string) {
     setSearchParams((prev) => {
       const sp = new URLSearchParams(prev);
-      const trimmed = next.trim();
-      if (trimmed) sp.set('search', trimmed);
+      // Store the raw value: the input is controlled by this param, so trimming
+      // here would swallow every space the user types. Consumers trim instead.
+      if (next) sp.set('search', next);
       else sp.delete('search');
       sp.delete('page');
       return sp;
