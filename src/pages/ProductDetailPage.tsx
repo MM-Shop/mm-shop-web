@@ -129,7 +129,9 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
               {group.name}
             </h1>
             {group.description && (
-              <p className="text-ink-600 text-pretty mb-6">{group.description}</p>
+              <p className="text-ink-600 text-pretty mb-6 whitespace-pre-line">
+                {group.description.trim()}
+              </p>
             )}
 
             <div className="mb-8">
