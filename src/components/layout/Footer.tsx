@@ -18,7 +18,6 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <img src="/nuk.png" alt="NUK" className="h-8 w-auto object-contain" />
-            <span className="font-display text-lg">- Armenia</span>
           </div>
           <p className="text-sm text-ink-500 max-w-xs">
             {t('footer.description')}

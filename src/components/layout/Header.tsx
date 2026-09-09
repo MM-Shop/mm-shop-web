@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { SearchInput } from '@/components/ui/SearchInput';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { useGetCategoriesQuery } from '@/store/api/categoriesApi';
 import type { CategoryNode } from '@/api/types';
 import { cn } from '@/utils/classNames';
@@ -12,8 +14,8 @@ interface NavItem {
   end?: boolean;
 }
 
-function buildNavItems(categories: CategoryNode[] | undefined): NavItem[] {
-  const items: NavItem[] = [{ label: 'All Categories', to: '/catalog', end: true }];
+function buildNavItems(categories: CategoryNode[] | undefined, allCategoriesLabel: string): NavItem[] {
+  const items: NavItem[] = [{ label: allCategoriesLabel, to: '/catalog', end: true }];
   if (!categories) return items;
   const sorted = [...categories].sort((a, b) => a.sortOrder - b.sortOrder);
   for (const c of sorted) {
@@ -42,8 +44,9 @@ function useDismiss(open: boolean, close: () => void, ref: React.RefObject<HTMLE
 
 export function Header() {
   const navigate = useNavigate();
+  const { t } = useTranslation('common');
   const { data: categories } = useGetCategoriesQuery();
-  const navItems = buildNavItems(categories);
+  const navItems = buildNavItems(categories, t('nav.allCategories'));
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -74,7 +77,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setNavOpen((o) => !o)}
-              aria-label={navOpen ? 'Close menu' : 'Open menu'}
+              aria-label={navOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-haspopup="menu"
               aria-expanded={navOpen}
               className="h-9 w-9 grid place-items-center rounded-lg border border-cream-200 hover:bg-cream-100 text-ink-700 transition"
@@ -105,9 +108,8 @@ export function Header() {
               </div>
             )}
           </div>
-          <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="NUK - Armenia home">
+          <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="NUK home">
             <img src="/nuk.png" alt="NUK" className="h-8 w-auto object-contain" />
-            <span className="font-display text-xl tracking-tight whitespace-nowrap">- Armenia</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
             {navItems.map((l) => (
@@ -139,11 +141,12 @@ export function Header() {
           </nav>
         </div>
         <div className="flex items-center gap-1">
+          <LanguageSwitcher />
           <div ref={searchRef} className="relative">
             <button
               type="button"
               onClick={() => setSearchOpen((o) => !o)}
-              aria-label={searchOpen ? 'Close search' : 'Open search'}
+              aria-label={searchOpen ? t('search.close') : t('search.open')}
               aria-haspopup="dialog"
               aria-expanded={searchOpen}
               className="h-10 w-10 grid place-items-center rounded-lg hover:bg-cream-100 text-ink-700 transition"
@@ -153,7 +156,7 @@ export function Header() {
             {searchOpen && (
               <div
                 role="dialog"
-                aria-label="Search products"
+                aria-label={t('search.label')}
                 className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl bg-cream-50 border border-cream-200 shadow-card p-2 z-40"
               >
                 <SearchInput
@@ -161,6 +164,8 @@ export function Header() {
                   value={searchValue}
                   onChange={setSearchValue}
                   onSubmit={submitSearch}
+                  placeholder={t('search.placeholder')}
+                  aria-label={t('search.label')}
                 />
               </div>
             )}

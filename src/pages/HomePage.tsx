@@ -32,11 +32,6 @@ export default function HomePage() {
             alt="NUK"
             className="h-16 min-[600px]:h-14 min-[850px]:h-28 w-auto object-contain"
           />
-          <div className="mt-2 min-[850px]:mt-4 text-3xl min-[600px]:text-lg min-[850px]:text-4xl font-semibold tracking-[0.18em] uppercase text-white leading-tight">
-            <span className="block">{t('hero.line1')}</span>
-            <span className="block">{t('hero.line2')}</span>
-            <span className="block">{t('hero.line3')}</span>
-          </div>
         </div>
       </section>
 

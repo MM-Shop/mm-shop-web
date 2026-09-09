@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { CriteriaValue, CriterionConfig } from '@/api/types';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/utils/classNames';
@@ -11,6 +12,8 @@ export interface CriterionSelectorProps {
 }
 
 export function CriterionSelector({ config, selected, available, onSelect }: CriterionSelectorProps) {
+  const { t } = useTranslation('product');
+
   if (config.valueType === 'color') {
     return (
       <div className="flex items-center gap-2 flex-wrap" role="radiogroup" aria-label={config.name}>
@@ -19,7 +22,7 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
           const isSelected = !!selected && criteriaValuesEqual(selected, value);
           const title =
             value.label +
-            (!reachable ? ' — unavailable' : !inStock ? ' — out of stock' : '');
+            (!reachable ? ` — ${t('criteria.unavailable')}` : !inStock ? ` — ${t('criteria.outOfStock')}` : '');
           return (
             <button
               key={key}
@@ -91,7 +94,7 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
                 !reachable && 'opacity-30 cursor-not-allowed',
               )}
             >
-              {value.value ? 'Yes' : 'No'}
+              {value.value ? t('criteria.yes') : t('criteria.no')}
             </button>
           );
         })}
@@ -127,7 +130,7 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
           >
             {label}
             {reachable && !inStock && (
-              <span className="ml-1.5 text-[10px] opacity-60">· out</span>
+              <span className="ml-1.5 text-[10px] opacity-60">· {t('criteria.out')}</span>
             )}
           </button>
         );
@@ -136,7 +139,7 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
   );
 }
 
-export function selectionSummary(value: CriteriaValue): string {
+export function selectionSummary(value: CriteriaValue, yesLabel = 'Yes', noLabel = 'No'): string {
   switch (value.valueType) {
     case 'color':
       return value.label;
@@ -145,6 +148,6 @@ export function selectionSummary(value: CriteriaValue): string {
     case 'number':
       return `${value.value}${value.unit ? ` ${value.unit}` : ''}`;
     case 'boolean':
-      return value.value ? 'Yes' : 'No';
+      return value.value ? yesLabel : noLabel;
   }
 }
