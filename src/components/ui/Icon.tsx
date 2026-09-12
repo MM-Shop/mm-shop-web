@@ -30,6 +30,7 @@ export type IconName =
   | 'phone'
   | 'mail'
   | 'instagram'
+  | 'facebook'
   | 'g-pacifier'
   | 'g-bottle'
   | 'g-cup'
@@ -256,6 +257,12 @@ export function Icon({ name, size = 20, className, strokeWidth = 1.5, ...rest }:
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg {...props}>
+          <path d="M14 8.5V7a1.5 1.5 0 0 1 1.5-1.5H17V3h-2.2A3.8 3.8 0 0 0 11 6.8v1.7H9V11h2v10h3V11h2.2l.8-2.5H14Z" />
         </svg>
       );
     case 'g-pacifier':

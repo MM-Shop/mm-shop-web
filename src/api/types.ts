@@ -1,6 +1,9 @@
 import type { z } from 'zod';
 import type {
   categoryNodeSchema,
+  contactKindSchema,
+  contactSchema,
+  homeSettingsSchema,
   listingCriterionConfigSchema,
   listingEntrySchema,
   paginationSchema,
@@ -12,6 +15,9 @@ import type {
 // --- Server response types (raw, before normalization) ---
 
 export type CategoryNode = z.infer<typeof categoryNodeSchema>;
+export type ContactKind = z.infer<typeof contactKindSchema>;
+export type Contact = z.infer<typeof contactSchema>;
+export type HomeSettings = z.infer<typeof homeSettingsSchema>;
 export type CriterionConfig = z.infer<typeof listingCriterionConfigSchema>;
 export type RawListingEntry = z.infer<typeof listingEntrySchema>;
 export type RawListResponse = z.infer<typeof productListResponseSchema>;

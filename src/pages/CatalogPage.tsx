@@ -99,7 +99,7 @@ export default function CatalogPage() {
   ];
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
       <Breadcrumb items={breadcrumbItems} />
 
       <div className="flex items-end justify-between mb-8 flex-wrap gap-4">

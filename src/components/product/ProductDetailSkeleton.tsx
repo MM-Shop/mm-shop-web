@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 export function ProductDetailSkeleton() {
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
       <Skeleton className="h-4 w-60 mb-6" />
       <div className="grid grid-cols-12 gap-y-12 md:gap-12">
         <div className="col-span-12 md:col-span-7">

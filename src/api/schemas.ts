@@ -102,3 +102,18 @@ export const productGroupDetailResponseSchema = z.object({
   criteriaConfig: z.array(listingCriterionConfigSchema),
   variants: z.array(variantSchema),
 });
+
+// Footer contact details. The endpoint already filters to the visible,
+// non-empty rows, so whatever arrives here is meant to be rendered.
+export const contactKindSchema = z.enum(['phone', 'email', 'instagram', 'facebook']);
+
+export const contactSchema = z.object({
+  kind: contactKindSchema,
+  value: z.string(),
+});
+
+// Home page presentation. One banner image for every screen size — null until
+// an admin uploads one.
+export const homeSettingsSchema = z.object({
+  heroImageUrl: z.string().nullable(),
+});

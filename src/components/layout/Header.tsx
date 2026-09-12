@@ -71,7 +71,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-cream-50/85 backdrop-blur border-b border-cream-200">
-      <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-6">
         <div className="flex items-center gap-4 min-w-0">
           <div ref={navRef} className="relative md:hidden">
             <button
