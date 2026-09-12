@@ -44,7 +44,7 @@ export default function ProductDetailPage() {
 function ProductDetailError({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation('product');
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
       <ErrorBlock title={t('errors.load')} message={t('errors.message')} onRetry={onRetry} />
     </div>
   );
@@ -76,7 +76,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
   ];
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
       <Breadcrumb items={breadcrumb} />
 
       <div className="grid grid-cols-12 gap-y-12 md:gap-12">

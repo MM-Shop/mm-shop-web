@@ -5,7 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 export default function NotFoundPage() {
   const { t } = useTranslation('common');
   return (
-    <div className="max-w-[700px] mx-auto px-6 py-32 text-center">
+    <div className="max-w-[700px] mx-auto px-3 py-14 sm:px-6 sm:py-32 text-center">
       <div className="font-display text-7xl mb-4">404</div>
       <p className="text-ink-600 mb-8">
         {t('notFound.message')}

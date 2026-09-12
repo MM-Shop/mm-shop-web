@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useGetHomeProductsQuery } from '@/store/api/catalogApi';
 import { useGetCategoriesQuery } from '@/store/api/categoriesApi';
+import { useGetHomeSettingsQuery } from '@/store/api/homeSettingsApi';
 import { ProductGroupCard } from '@/components/catalog/ProductGroupCard';
 import { ErrorBlock } from '@/components/ui/ErrorBlock';
 import { Icon } from '@/components/ui/Icon';
@@ -11,29 +12,26 @@ export default function HomePage() {
   const { t } = useTranslation('home');
   const productsQ = useGetHomeProductsQuery();
   const categoriesQ = useGetCategoriesQuery();
+  const homeQ = useGetHomeSettingsQuery();
 
   const products = productsQ.data?.data ?? [];
   const categories = [...(categoriesQ.data ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
+  const heroImageUrl = homeQ.data?.heroImageUrl ?? null;
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-16">
-      <section className="relative overflow-hidden rounded-md min-[600px]:rounded-2xl">
-        <picture>
-          <source media="(min-width: 600px)" srcSet="/hero-desktop.png" />
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10 flex flex-col gap-8 sm:gap-16">
+      {/* One banner for every screen size, managed from the back office. The
+          section is dropped entirely when no image is set, so nothing reserves
+          space for an image that will never arrive. */}
+      {heroImageUrl && (
+        <section className="overflow-hidden rounded-md min-[600px]:rounded-2xl">
           <img
-            src="/hero-mobile.png"
+            src={resolveImageUrl(heroImageUrl)}
             alt=""
             className="block w-full h-auto"
           />
-        </picture>
-        <div className="absolute top-8 left-8 min-[600px]:top-5 min-[600px]:left-5 min-[850px]:top-10 min-[850px]:left-10 flex flex-col items-start">
-          <img
-            src="/nuk.png"
-            alt="NUK"
-            className="h-16 min-[600px]:h-14 min-[850px]:h-28 w-auto object-contain"
-          />
-        </div>
-      </section>
+        </section>
+      )}
 
       <section>
         <h2 className="font-display text-3xl md:text-4xl mb-6">{t('popular')}</h2>
