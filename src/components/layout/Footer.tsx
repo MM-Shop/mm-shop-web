@@ -31,13 +31,13 @@ export function Footer() {
           <h4 className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('footer.categories')}</h4>
           <ul className="flex flex-col gap-2 text-sm text-ink-700">
             <li>
-              <Link to="/catalog" className="hover:text-ink-900 transition">
+              <Link to="/catalog" className="hover:text-ink-650 transition">
                 {t('nav.allCategories')}
               </Link>
             </li>
             {sortedCategories.map((c) => (
               <li key={c.id}>
-                <Link to={`/catalog/${c.slug}`} className="hover:text-ink-900 transition">
+                <Link to={`/catalog/${c.slug}`} className="hover:text-ink-650 transition">
                   {c.name}
                 </Link>
               </li>
@@ -56,7 +56,7 @@ export function Footer() {
                     {...(external
                       ? { target: '_blank', rel: 'noreferrer noopener' }
                       : {})}
-                    className="inline-flex items-center gap-2 hover:text-ink-900 transition"
+                    className="inline-flex items-center gap-2 hover:text-ink-650 transition"
                   >
                     <Icon
                       name={contactIcon(contact.kind)}

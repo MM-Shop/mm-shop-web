@@ -1,10 +1,6 @@
 {
   "popular": "Հայտնի ապրանքներ",
   "categories": "Կատեգորիաներ",
-  "products": {
-    "noneTitle": "Ոչինչ ծանոթ չկա",
-    "noneMessage": "Շուտով կհայտնվեն ընտրված ապրանքներ:"
-  },
   "categoryList": {
     "noneTitle": "Կատեգորիաներ դեռ չկան"
   },

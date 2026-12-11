@@ -19,8 +19,8 @@ export function LanguageSwitcher() {
           className={cn(
             'h-8 px-2.5 rounded-lg text-xs font-semibold transition',
             current === locale
-              ? 'bg-ink-900 text-cream-50'
-              : 'text-ink-600 hover:bg-cream-100 hover:text-ink-900',
+              ? 'bg-clay-500 text-cream-50'
+              : 'text-ink-600 hover:bg-cream-100 hover:text-ink-650',
           )}
         >
           {LOCALE_LABELS[locale]}

@@ -23,7 +23,7 @@ export function CategorySidebar({ categories, totalCount, activeSlug }: Category
             onClick={() => navigate('/catalog')}
             className={cn(
               'w-full flex items-center justify-between h-9 px-3 rounded-lg text-sm transition whitespace-nowrap',
-              !activeSlug ? 'bg-ink-900 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
+              !activeSlug ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
             )}
           >
             <span>{t('sidebar.allProducts')}</span>
@@ -39,7 +39,7 @@ export function CategorySidebar({ categories, totalCount, activeSlug }: Category
                 onClick={() => navigate(`/catalog/${c.slug}`)}
                 className={cn(
                   'w-full flex items-center justify-between h-9 px-3 rounded-lg text-sm transition whitespace-nowrap',
-                  active ? 'bg-ink-900 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
+                  active ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
                 )}
               >
                 <span>{c.name}</span>

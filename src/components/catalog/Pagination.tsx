@@ -37,7 +37,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
             aria-current={active ? 'page' : undefined}
             className={cn(
               'h-9 min-w-9 px-3 rounded-lg text-sm font-medium transition',
-              active ? 'bg-ink-900 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
+              active ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
             )}
           >
             {p}

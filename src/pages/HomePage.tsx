@@ -17,9 +17,10 @@ export default function HomePage() {
   const products = productsQ.data?.data ?? [];
   const categories = [...(categoriesQ.data ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
   const heroImageUrl = homeQ.data?.heroImageUrl ?? null;
+  const hidePopular = !productsQ.isLoading && !productsQ.error && products.length === 0;
 
   return (
-    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10 flex flex-col gap-8 sm:gap-16">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:pt-2.5 sm:pb-5 flex flex-col gap-8 sm:gap-16">
       {/* One banner for every screen size, managed from the back office. The
           section is dropped entirely when no image is set, so nothing reserves
           space for an image that will never arrive. */}
@@ -33,36 +34,32 @@ export default function HomePage() {
         </section>
       )}
 
-      <section>
-        <h2 className="font-display text-3xl md:text-4xl mb-6">{t('popular')}</h2>
-        {productsQ.error ? (
-          <ErrorBlock
-            title={t('errors.popularProducts')}
-            message={t('errors.message')}
-            onRetry={() => void productsQ.refetch()}
-          />
-        ) : productsQ.isLoading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="aspect-[5/4] rounded-2xl bg-cream-100 animate-pulse" />
-            ))}
-          </div>
-        ) : products.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-cream-300 p-16 text-center">
-            <Icon name="package" size={32} className="mx-auto text-ink-400 mb-3" />
-            <div className="font-display text-2xl mb-1">{t('products.noneTitle')}</div>
-            <div className="text-sm text-ink-500">
-              {t('products.noneMessage')}
+      {/* Hidden once loaded with nothing to feature; loading and error states
+          still render because we don't know yet whether there are items. */}
+      {!hidePopular && (
+        <section>
+          <h2 className="font-display text-3xl md:text-4xl mb-6">{t('popular')}</h2>
+          {productsQ.error ? (
+            <ErrorBlock
+              title={t('errors.popularProducts')}
+              message={t('errors.message')}
+              onRetry={() => void productsQ.refetch()}
+            />
+          ) : productsQ.isLoading ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="aspect-[5/4] rounded-2xl bg-cream-100 animate-pulse" />
+              ))}
             </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {products.map((g) => (
-              <ProductGroupCard key={g.groupId} group={g} />
-            ))}
-          </div>
-        )}
-      </section>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {products.map((g) => (
+                <ProductGroupCard key={g.groupId} group={g} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <section>
         <h2 className="font-display text-3xl md:text-4xl mb-6">{t('categories')}</h2>

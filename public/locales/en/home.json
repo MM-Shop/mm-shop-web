@@ -1,10 +1,6 @@
 {
   "popular": "Popular",
   "categories": "Categories",
-  "products": {
-    "noneTitle": "Nothing featured yet",
-    "noneMessage": "Check back soon for highlighted products."
-  },
   "categoryList": {
     "noneTitle": "No categories yet"
   },

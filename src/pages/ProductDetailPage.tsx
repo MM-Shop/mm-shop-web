@@ -44,7 +44,7 @@ export default function ProductDetailPage() {
 function ProductDetailError({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation('product');
   return (
-    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:pt-2.5 sm:pb-5">
       <ErrorBlock title={t('errors.load')} message={t('errors.message')} onRetry={onRetry} />
     </div>
   );
@@ -76,7 +76,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
   ];
 
   return (
-    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:pt-2.5 sm:pb-5">
       <Breadcrumb items={breadcrumb} />
 
       <div className="grid grid-cols-12 gap-y-12 md:gap-12">
@@ -100,7 +100,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
                     onClick={() => setActiveIdx(i)}
                     className={
                       'aspect-square rounded-xl overflow-hidden border-2 transition ' +
-                      (activeIdx === i ? 'border-ink-900' : 'border-transparent hover:border-cream-300')
+                      (activeIdx === i ? 'border-clay-500' : 'border-transparent hover:border-cream-300')
                     }
                     aria-label={`Show image ${i + 1} of ${variantImages.length}`}
                   >
@@ -108,7 +108,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
                   </button>
                 ))
               : (
-                  <div className="aspect-square rounded-xl overflow-hidden border-2 border-ink-900">
+                  <div className="aspect-square rounded-xl overflow-hidden border-2 border-clay-500">
                     <ProductImage
                       image={group.image}
                       className="h-full w-full"
@@ -157,7 +157,7 @@ function ProductDetailView({ group }: ProductDetailViewProps) {
                 return (
                   <div key={cfg.slug}>
                     <div className="flex items-baseline justify-between mb-2.5">
-                      <label className="text-sm font-medium text-ink-900">{cfg.name}</label>
+                      <label className="text-sm font-medium text-ink-650">{cfg.name}</label>
                       {sel && (
                         <span className="text-sm text-ink-500">{selectionSummary(sel, t('criteria.yes'), t('criteria.no'))}</span>
                       )}
