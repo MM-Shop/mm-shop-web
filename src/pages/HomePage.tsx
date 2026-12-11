@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useGetHomeProductsQuery } from '@/store/api/catalogApi';
@@ -21,18 +22,16 @@ export default function HomePage() {
 
   return (
     <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:pt-2.5 sm:pb-5 flex flex-col gap-8 sm:gap-16">
-      {/* One banner for every screen size, managed from the back office. The
-          section is dropped entirely when no image is set, so nothing reserves
-          space for an image that will never arrive. */}
-      {heroImageUrl && (
-        <section className="overflow-hidden rounded-md min-[600px]:rounded-2xl">
-          <img
-            src={resolveImageUrl(heroImageUrl)}
-            alt=""
-            className="block w-full h-auto"
-          />
+      {/* One banner for every screen size, managed from the back office. A
+          skeleton holds its place while settings and the image load; the
+          section is dropped entirely when no image is set. */}
+      {homeQ.isLoading ? (
+        <section className="-mb-3 sm:-mb-8">
+          <div className={HERO_SKELETON} />
         </section>
-      )}
+      ) : heroImageUrl ? (
+        <HeroBanner key={heroImageUrl} src={resolveImageUrl(heroImageUrl)} />
+      ) : null}
 
       {/* Hidden once loaded with nothing to feature; loading and error states
           still render because we don't know yet whether there are items. */}
@@ -112,5 +111,31 @@ export default function HomePage() {
         )}
       </section>
     </div>
+  );
+}
+
+const HERO_SKELETON =
+  'aspect-[3/1] w-full rounded-md min-[600px]:rounded-2xl bg-cream-100 animate-pulse';
+
+/** Shows a pulsing placeholder until the banner image has actually downloaded,
+ *  then swaps it in at its natural height. The negative bottom margin pulls the
+ *  next section's title closer than the page's default section gap. */
+function HeroBanner({ src }: { src: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  if (failed) return null;
+
+  return (
+    <section className="-mb-3 sm:-mb-8">
+      {!loaded && <div className={HERO_SKELETON} />}
+      <img
+        src={src}
+        alt=""
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={loaded ? 'block w-full h-auto rounded-md min-[600px]:rounded-2xl' : 'hidden'}
+      />
+    </section>
   );
 }
