@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui/Icon';
 import { SearchInput } from '@/components/ui/SearchInput';
@@ -42,6 +42,52 @@ function useDismiss(open: boolean, close: () => void, ref: React.RefObject<HTMLE
   }, [open, close, ref]);
 }
 
+/** Horizontal scroll state for the desktop nav strip: which edges have hidden
+ *  items (drives the arrow buttons), vertical wheel → horizontal scroll for mouse
+ *  users, and keeping the active link in view after navigation. */
+function useNavScroll(deps: unknown[]) {
+  const ref = useRef<HTMLElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setEdges({ start: el.scrollLeft > 1, end: el.scrollLeft < max - 1 });
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    el.addEventListener('wheel', onWheel, { passive: false });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', update);
+      el.removeEventListener('wheel', onWheel);
+      ro.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const active = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    active?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+
+  function scrollPage(direction: 1 | -1) {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * el.clientWidth * 0.7, behavior: 'smooth' });
+  }
+
+  return { ref, edges, scrollPage };
+}
+
 export function Header() {
   const navigate = useNavigate();
   const { t } = useTranslation('common');
@@ -50,6 +96,8 @@ export function Header() {
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const { pathname } = useLocation();
+  const { ref: navStripRef, edges: navEdges, scrollPage: scrollNav } = useNavScroll([pathname, navItems.length]);
   const navRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -72,7 +120,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-cream-50/85 backdrop-blur border-b border-cream-200">
       <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-6">
-        <div className="flex items-center gap-4 min-w-0">
+        <div className="flex flex-1 items-center gap-4 min-w-0">
           <div ref={navRef} className="relative md:hidden">
             <button
               type="button"
@@ -111,25 +159,59 @@ export function Header() {
           <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="NUK home">
             <img src="/nuk.png" alt="NUK" className="h-8 w-auto object-contain" />
           </Link>
-          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
-            {navItems.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.end}
-                className={({ isActive }) =>
-                  cn(
-                    'h-9 px-3 rounded-lg text-sm font-semibold flex items-center whitespace-nowrap transition',
-                    isActive ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
-                  )
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="relative hidden md:flex min-w-0">
+            <nav
+              ref={navStripRef}
+              className="flex min-w-0 items-center gap-1 overflow-x-auto no-scrollbar"
+              aria-label="Primary"
+            >
+              {navItems.map((l) => (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'h-9 px-3 rounded-lg text-sm font-semibold flex shrink-0 items-center whitespace-nowrap transition',
+                      isActive ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
+                    )
+                  }
+                >
+                  {l.label}
+                </NavLink>
+              ))}
+            </nav>
+            {/* Arrows appear only on the side that has hidden items, so a strip
+              that happens to cut cleanly between items still reads as more. */}
+            {navEdges.start && (
+              <div className="absolute inset-y-0 left-0 flex items-center pr-6 bg-gradient-to-r from-cream-50 from-60% to-transparent">
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => scrollNav(-1)}
+                  aria-label={t('nav.scrollBack')}
+                  className="h-8 w-8 grid place-items-center rounded-full border border-cream-200 bg-cream-50 shadow-sm text-ink-700 hover:bg-cream-100 transition"
+                >
+                  <Icon name="chevron-left" size={14} />
+                </button>
+              </div>
+            )}
+            {navEdges.end && (
+              <div className="absolute inset-y-0 right-0 flex items-center pl-6 bg-gradient-to-l from-cream-50 from-60% to-transparent">
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => scrollNav(1)}
+                  aria-label={t('nav.scrollForward')}
+                  className="h-8 w-8 grid place-items-center rounded-full border border-cream-200 bg-cream-50 shadow-sm text-ink-700 hover:bg-cream-100 transition"
+                >
+                  <Icon name="chevron-right" size={14} />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitcher />
           <div ref={searchRef} className="relative">
             <button

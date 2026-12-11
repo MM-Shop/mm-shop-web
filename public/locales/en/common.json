@@ -4,7 +4,9 @@
     "home": "Home",
     "catalog": "Catalog",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "scrollBack": "Show previous categories",
+    "scrollForward": "Show more categories"
   },
   "search": {
     "placeholder": "Search products…",
