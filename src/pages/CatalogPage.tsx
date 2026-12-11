@@ -99,10 +99,10 @@ export default function CatalogPage() {
   ];
 
   return (
-    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:py-10">
+    <div className="max-w-[1280px] mx-auto px-3 py-4 sm:px-6 sm:pt-2.5 sm:pb-5">
       <Breadcrumb items={breadcrumbItems} />
 
-      <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
+      <div className="flex items-end justify-between mb-4 flex-wrap gap-4">
         <div>
           <h1 className="font-display text-4xl mb-2">
             {activeCategory ? activeCategory.name : t('title.all')}

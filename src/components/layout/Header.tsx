@@ -97,8 +97,8 @@ export function Header() {
                     onClick={() => setNavOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center px-3 h-9 text-sm transition',
-                        isActive ? 'bg-ink-900 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
+                        'flex items-center px-3 h-9 text-sm font-semibold transition',
+                        isActive ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
                       )
                     }
                   >
@@ -111,7 +111,7 @@ export function Header() {
           <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="NUK home">
             <img src="/nuk.png" alt="NUK" className="h-8 w-auto object-contain" />
           </Link>
-          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
             {navItems.map((l) => (
               <NavLink
                 key={l.to}
@@ -119,23 +119,12 @@ export function Header() {
                 end={l.end}
                 className={({ isActive }) =>
                   cn(
-                    'text-sm transition relative py-1',
-                    isActive ? 'text-ink-900' : 'text-ink-600 hover:text-ink-900',
+                    'h-9 px-3 rounded-lg text-sm font-semibold flex items-center whitespace-nowrap transition',
+                    isActive ? 'bg-clay-500 text-cream-50' : 'text-ink-700 hover:bg-cream-100',
                   )
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    {l.label}
-                    {isActive && (
-                      <span
-                        className="absolute -bottom-[18px] left-0 right-0 h-[2px]"
-                        style={{ background: 'var(--accent)' }}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </>
-                )}
+                {l.label}
               </NavLink>
             ))}
           </nav>

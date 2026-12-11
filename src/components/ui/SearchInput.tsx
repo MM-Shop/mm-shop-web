@@ -56,7 +56,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         placeholder={resolvedPlaceholder}
         aria-label={resolvedAriaLabel}
         className={cn(
-          'w-full h-10 pl-9 pr-9 rounded-lg border bg-cream-50/60 text-ink-900 text-sm placeholder:text-ink-400 transition',
+          'w-full h-10 pl-9 pr-9 rounded-lg border bg-cream-50/60 text-ink-650 text-sm placeholder:text-ink-400 transition',
           'border-ink-900/12 focus:border-ink-900/40 focus:bg-cream-50 focus:ring-2 focus:ring-ink-900/5',
           // Hide the native clear button — we render our own.
           '[&::-webkit-search-cancel-button]:appearance-none',

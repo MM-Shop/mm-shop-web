@@ -89,8 +89,8 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
               className={cn(
                 'px-4 h-8 rounded-md text-sm transition',
                 isSelected
-                  ? 'bg-cream-50 shadow-softer text-ink-900'
-                  : 'text-ink-600 hover:text-ink-900',
+                  ? 'bg-cream-50 shadow-softer text-ink-650'
+                  : 'text-ink-600 hover:text-ink-650',
                 !reachable && 'opacity-30 cursor-not-allowed',
               )}
             >
@@ -123,7 +123,7 @@ export function CriterionSelector({ config, selected, available, onSelect }: Cri
             className={cn(
               'h-10 min-w-[3rem] px-4 rounded-lg text-sm font-medium transition border',
               isSelected
-                ? 'border-ink-900 bg-ink-900 text-cream-50'
+                ? 'border-clay-500 bg-clay-500 text-cream-50'
                 : 'border-ink-900/15 text-ink-800 hover:border-ink-900/40 bg-cream-50',
               !reachable && 'opacity-30 cursor-not-allowed line-through',
             )}
